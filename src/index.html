@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distrilab · Catálogo, presupuestos y pedidos (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo-ribbon">Prototipo navegable: los datos de ejemplo se guardan en este navegador. <button class="linkbtn" id="resetDemo">Reiniciar demo</button></div>
+<div class="topbar">Precios del día en <b>USD + IVA</b>, con referencia en pesos&nbsp; · &nbsp;Envío gratis desde <b id="tbFree"></b>&nbsp; · &nbsp;Factura A o B</div>
+<header class="main">
+  <div class="hwrap">
+    <a class="logo" href="#/" aria-label="Distrilab, inicio"><span class="logomark"></span></a>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscá por producto o código (ej. tips 200, 10050030000)" autocomplete="off">
+      <div class="sugg" id="sugg"></div>
+    </div>
+    <div class="hactions">
+      <div class="viewswitch"><a href="#/" id="vsClient" class="on">Tienda</a><a href="#/cuenta" id="vsAcc" class="hidden">Mi cuenta</a><a href="#/admin" id="vsAdmin">Panel</a></div>
+      <button class="btn primary cartbtn" id="openCart" aria-label="Abrir carrito"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="hideM">Carrito</span><span class="badge" id="cartCount">0</span></button>
+    </div>
+  </div>
+  <nav class="cats" id="cats"></nav>
+</header>
+<main id="view"></main>
+<footer><div class="fw fcols">
+  <div><span class="logomark light"></span><p>Insumos y reactivos para laboratorios, hospitales, universidades e industria. Stock propio en Río Cuarto y envíos a todo el país.</p></div>
+  <div><h4>Navegación</h4><a href="#/">Catálogo y precios</a><a href="#/" onclick="setTimeout(()=>document.getElementById('sector-publico')&&document.getElementById('sector-publico').scrollIntoView(),50)">Sector público</a><a href="#/" onclick="setTimeout(()=>document.getElementById('preguntas')&&document.getElementById('preguntas').scrollIntoView(),50)">Preguntas frecuentes</a><a href="javascript:A.volume(null)">Hacé una consulta</a><a href="javascript:A.distrib()">Sumate como distribuidor</a></div>
+  <div class="fcontact"><h4>¿Con quién hablar?</h4><div><span>Consultas, precios y pedidos</span><a target="_blank" rel="noopener" href="https://wa.me/5493584867666">WhatsApp +54 9 358 486-7666</a></div><div><span>Instituciones, licitaciones y órdenes de compra</span><a href="mailto:infodistrilabinsumos@gmail.com">infodistrilabinsumos@gmail.com</a></div><div><span>Facturas, pagos y retenciones</span><a href="mailto:infodistrilabinsumos@gmail.com">infodistrilabinsumos@gmail.com</a></div><div><span>Entregas y retiros</span><a target="_blank" rel="noopener" href="https://wa.me/5493584867666">WhatsApp +54 9 358 486-7666</a></div><p class="small">Río Cuarto, Córdoba · Lunes a viernes, de 8 a 17 h</p></div>
+</div><div class="fw flegal">© 2026 Distrilab · Todos los derechos reservados · <button class="linkbtn" onclick="A.legal('terminos')">Términos y condiciones</button> · <button class="linkbtn" onclick="A.legal('arrep')">Botón de arrepentimiento</button> · <button class="linkbtn" onclick="A.legal('cookies')">Preferencias de cookies</button> · <span>Prototipo funcional</span></div></footer>
+<div class="barra" id="barra"></div>
+<div class="cookies" id="cookies"><b>Usamos cookies</b><p>Para recordar tu carrito y medir el uso del sitio. Podés elegir cuáles aceptar.</p><div><button class="btn sm primary" onclick="A.cookies('ok')">Aceptar todas</button> <button class="btn sm" onclick="A.cookies('min')">Solo necesarias</button></div></div>
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" href="https://wa.me/5493584867666"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg><span>¿Dudas? WhatsApp</span></a>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito"></aside>
+<div class="modal" id="modal"><div class="box"><div class="mbar"><b id="mTitle"></b><div><button class="btn primary sm" id="mPrint">Descargar PDF</button> <button class="btn sm" id="mClose">Cerrar</button></div></div><div id="doc"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2274 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distrilab · Catálogo, presupuestos y pedidos (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f5f6fa;--surface:#fff;--text:#0a0f24;--text-muted:#5d6379;--border:#e5e7ef;--line2:#d8dbe6;--accent:#2b59ff;--accent-d:#1a43d6;--accent-bg:#eef2ff;--accent-fg:#fff;--mint:#00b386;--green:#0f9b6c;--green-bg:#e5f7f0;--amber:#b26a00;--amber-bg:#fff3dc;--red:#cf3b2c;--red-bg:#fdecea;--violet:#6a3df0;--violet-bg:#f1ecff;--radius:16px;--sh-sm:0 1px 2px rgba(10,15,36,.05),0 1px 1px rgba(10,15,36,.03);--sh:0 10px 30px -12px rgba(10,15,36,.18),0 2px 6px rgba(10,15,36,.04);--sh-lg:0 30px 60px -20px rgba(10,15,36,.35);--font:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0}
+body{font-family:var(--font);color:var(--text);background:var(--bg);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:#c9d5ff}
+.mono{font-family:var(--mono);font-size:.76em;color:var(--text-muted);letter-spacing:.02em}
+.muted{color:var(--text-muted)}.small{font-size:.84rem}.right{text-align:right}.num{font-variant-numeric:tabular-nums}
+/* top */
+.demo-ribbon{background:linear-gradient(90deg,#fff6e3,#ffeccc);color:#6b4300;font-size:.78rem;text-align:center;padding:6px 12px;font-weight:500}
+.demo-ribbon .linkbtn{color:#6b4300;font-weight:700}
+.topbar{background:var(--text);color:#c6cbe0;font-size:.78rem;padding:8px 16px;text-align:center;letter-spacing:.01em}
+.topbar b{color:#fff;font-weight:700}
+header.main{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--border)}
+.hwrap{max-width:1280px;margin:0 auto;display:flex;gap:22px;align-items:center;padding:14px 24px}
+.logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.logomark{display:block;width:150px;height:33px;background:var(--text);-webkit-mask:url(data:image/png;base64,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) left center/contain no-repeat;mask:url(data:image/png;base64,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) left center/contain no-repeat}
+.search{position:relative;flex:1;max-width:620px}
+.search input{width:100%;padding:13px 16px 13px 46px;border:1px solid var(--border);border-radius:999px;background:#f1f3f8;transition:all .15s;font-size:.95rem}
+.search input::placeholder{color:#8a90a6}
+.search input:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(43,89,255,.12)}
+.search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:#8a90a6}
+.sugg{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--sh-lg);overflow:hidden;display:none;padding:6px}
+.sugg.open{display:block}.sugg button{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:8px 10px;cursor:pointer;border-radius:12px}
+.sugg button:hover,.sugg button.act{background:var(--accent-bg)}.sugg img{width:42px;height:42px;object-fit:cover;border-radius:10px;background:#f3f5f9}
+.hactions{display:flex;gap:10px;align-items:center;margin-left:auto}
+.viewswitch{display:flex;background:#f1f3f8;border-radius:999px;padding:4px;gap:2px}
+.viewswitch a{padding:7px 14px;text-decoration:none;color:var(--text-muted);font-size:.85rem;font-weight:600;border-radius:999px;transition:all .15s}
+.viewswitch a:hover{color:var(--text)}
+.viewswitch a.on{background:#fff;color:var(--text);box-shadow:var(--sh-sm)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:#fff;cursor:pointer;font-weight:600;text-decoration:none;color:var(--text);white-space:nowrap;transition:all .15s;font-size:.9rem}
+.btn:hover{border-color:var(--text);transform:translateY(-1px)}
+.btn.primary{background:var(--text);color:#fff;border-color:var(--text)}.btn.primary:hover{background:#1d2542;box-shadow:0 8px 18px -8px rgba(10,15,36,.6)}
+.btn.green{background:var(--accent);border-color:var(--accent);color:#fff}.btn.green:hover{background:var(--accent-d)}
+.btn.ghost{border-color:transparent;background:transparent}.btn.ghost:hover{background:#f1f3f8;transform:none}
+.btn.block{width:100%}.btn.sm{padding:7px 13px;font-size:.82rem}.btn.lg{padding:14px 24px;font-size:1rem}
+.btn.light{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}.btn.light:hover{background:rgba(255,255,255,.16);border-color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.cartbtn{position:relative;padding:11px 18px}.badge{position:absolute;top:-5px;right:-5px;background:var(--accent);color:#fff;border-radius:999px;font-size:.7rem;font-weight:700;min-width:21px;height:21px;display:grid;place-items:center;padding:0 6px;border:2px solid #fff}
+/* category chips */
+nav.cats{max-width:1280px;margin:0 auto;display:flex;gap:8px;padding:0 24px 12px;overflow-x:auto;scrollbar-width:none}
+nav.cats::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 15px;font-size:.84rem;cursor:pointer;white-space:nowrap;font-weight:600;color:#3a4058;transition:all .15s}
+.chip:hover{border-color:var(--text);color:var(--text)}
+.chip.on{background:var(--text);border-color:var(--text);color:#fff}
+.chip.offer{color:#d14b00}.chip.offer.on{background:#ff6a1a;border-color:#ff6a1a;color:#fff}
+main{max-width:1280px;margin:0 auto;padding:28px 24px 100px}
+/* hero */
+.hero2{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(1200px 500px at 85% -10%,#3b63ff 0%,rgba(59,99,255,0) 55%),radial-gradient(700px 400px at 0% 120%,#00b386 0%,rgba(0,179,134,0) 55%),#0a0f24;color:#fff;padding:56px 56px 52px;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;margin-bottom:22px;isolation:isolate}
+.hero2::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%);z-index:-1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#dfe5ff}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 0 4px rgba(46,230,168,.2)}
+.hero2 h1{font-size:3.3rem;line-height:1.02;letter-spacing:-.035em;margin:18px 0 16px;font-weight:800}
+.hero2 h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;background:linear-gradient(90deg,#9fb4ff,#5ef0c0);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:4px}
+.hero2 p{color:#b9c0dc;font-size:1.05rem;max-width:520px;margin:0 0 26px}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap}
+.hero2 .hbtns .btn.primary{background:#fff;color:var(--text);border-color:#fff}.hero2 .hbtns .btn.primary:hover{background:#e9edff}
+.hstats{display:flex;gap:28px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.hstats div b{display:block;font-size:1.35rem;letter-spacing:-.02em}.hstats div span{font-size:.78rem;color:#9aa3c4}
+.hvis{position:relative;height:380px}
+.tile{position:absolute;background:#fff;border-radius:22px;box-shadow:var(--sh-lg);display:grid;place-items:center;overflow:hidden;animation:float 7s ease-in-out infinite}
+.tile{padding:8px}.tile img{width:100%;height:100%;object-fit:cover;border-radius:15px}
+.tile.t1{width:220px;height:250px;left:4%;top:20px;transform:rotate(-6deg)}
+.tile.t2{width:200px;height:220px;right:2%;top:0;animation-delay:-2s;transform:rotate(5deg)}
+.tile.t3{width:190px;height:200px;right:16%;bottom:0;animation-delay:-4s;transform:rotate(-2deg)}
+.qcard{position:absolute;left:0;bottom:6px;background:rgba(255,255,255,.95);color:var(--text);border-radius:18px;padding:14px 16px;box-shadow:var(--sh-lg);width:230px;font-size:.8rem;z-index:2}
+.qcard .r{display:flex;justify-content:space-between;margin-top:4px;color:var(--text-muted)}.qcard .r b{color:var(--text)}
+.qcard .ok{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.84rem;margin-bottom:6px}.qcard .ok i{width:22px;height:22px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;font-style:normal;font-size:.75rem}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+/* how it works */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}
+.how div{background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px 18px 16px;display:flex;gap:12px;align-items:flex-start}
+.how b{display:block;font-size:.92rem;line-height:1.3}.how span{font-size:.8rem;color:var(--text-muted)}
+.how .k{flex-shrink:0;width:32px;height:32px;border-radius:10px;background:var(--accent-bg);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+/* category tiles */
+.cattiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 44px}
+.ctile{position:relative;background:#fff;border:1px solid var(--border);border-radius:22px;padding:20px;cursor:pointer;text-align:left;overflow:hidden;min-height:170px;transition:all .2s}
+.ctile:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:transparent}
+.ctile b{display:block;font-size:1.05rem;letter-spacing:-.01em;position:relative;z-index:1}.ctile span{font-size:.8rem;color:var(--text-muted);position:relative;z-index:1}
+.ctile img{position:absolute;right:16px;top:50%;translate:0 -50%;width:42%;aspect-ratio:1;object-fit:cover;border-radius:16px;transition:transform .3s;box-shadow:var(--sh-sm)}
+.ctile:hover img{transform:scale(1.06) rotate(-3deg)}
+.ctile .arr{position:absolute;left:20px;bottom:18px;width:34px;height:34px;border-radius:50%;background:var(--text);color:#fff;display:grid;place-items:center;font-size:.9rem;z-index:1}
+/* section head */
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:4px 0 18px;flex-wrap:wrap}
+.sechead h2{margin:0;font-size:1.75rem;letter-spacing:-.03em;font-weight:800}
+.sechead h2 .muted{font-weight:500;font-size:.95rem;letter-spacing:0}
+.subchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--border);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;padding:8px}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:transparent}
+.card.hl{box-shadow:0 0 0 3px var(--accent),var(--sh)}
+.card .im{aspect-ratio:5/4;background:linear-gradient(180deg,#f4f6fa,#eceff5);border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .im img{transform:scale(1.04)}
+.card .im img.noimg{opacity:.15}
+.card .tags{position:absolute;top:10px;left:10px;display:flex;gap:5px;flex-wrap:wrap;z-index:1}
+.tag{font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:999px;background:#fff;color:var(--accent);box-shadow:var(--sh-sm);letter-spacing:.01em}
+.tag.off{background:#ff6a1a;color:#fff}.tag.ctl{background:var(--violet-bg);color:var(--violet)}
+.card .bd{padding:14px 10px 10px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.card h3{font-size:.98rem;margin:0;line-height:1.32;font-weight:700;letter-spacing:-.01em}
+.card .lead{font-size:.78rem;color:var(--text-muted);display:flex;align-items:center;gap:6px}
+.avail{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;padding:3px 9px 3px 8px;border-radius:999px;width:fit-content;white-space:nowrap}
+.avail::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 20%,transparent)}
+.avail.ok{background:var(--green-bg);color:var(--green)}.avail.confirm{background:var(--amber-bg);color:var(--amber)}.avail.out{background:var(--red-bg);color:var(--red)}
+.price{margin-top:2px}.price b{font-size:1.4rem;letter-spacing:-.03em;font-weight:800}.price .ars{display:block;font-size:.78rem;color:var(--text-muted);margin-top:1px}
+select,input[type=text],input[type=email],input[type=tel],input[type=password],input[type=number],input[type=date],textarea{width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;background:#fff;transition:border-color .15s,box-shadow .15s}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235d6379' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer;font-size:.86rem}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(43,89,255,.12)}
+.qtyrow{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.stepper{display:flex;align-items:center;background:#f1f3f8;border-radius:999px;padding:3px;flex-shrink:0}
+.stepper button{width:30px;height:30px;border:0;background:#fff;border-radius:50%;cursor:pointer;font-weight:700;box-shadow:var(--sh-sm);display:grid;place-items:center}
+.stepper button:hover{background:var(--text);color:#fff}
+.stepper input{width:38px;border:0;text-align:center;padding:4px 0;border-radius:0;background:transparent;font-weight:700;-moz-appearance:textfield}
+.stepper input:focus{box-shadow:none}
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font-size:.8rem;text-align:left;font-weight:600}
+.linkbtn:hover{text-decoration:underline}
+.card .linkbtn{color:var(--text-muted);font-weight:500;align-self:center;margin-top:2px}.card .linkbtn:hover{color:var(--accent)}
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(10,15,36,.45);z-index:40;display:none}.overlay.open{display:block}
+.drawer{position:fixed;top:10px;right:10px;bottom:10px;width:min(470px,calc(100% - 20px));background:#fff;z-index:50;transform:translateX(110%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;border-radius:24px;box-shadow:var(--sh-lg);overflow:hidden}
+.drawer.open{transform:none}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 14px}
+.drawer .dh h2{margin:0;font-size:1.35rem;letter-spacing:-.02em}
+.drawer .db{flex:1;overflow:auto;padding:4px 22px 14px}
+.drawer .df{border-top:1px solid var(--border);padding:16px 22px 20px;display:grid;gap:10px;background:#fafbfd}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.line img{width:64px;height:64px;object-fit:cover;background:#f1f3f8;border-radius:14px}
+.line .nm{font-size:.9rem;font-weight:700;line-height:1.3}.line .ctrls{display:flex;gap:12px;align-items:center;margin-top:8px}
+.ship{background:var(--accent-bg);border-radius:14px;padding:12px 14px;font-size:.84rem;margin-bottom:6px}
+.ship .bar{height:6px;background:#fff;border-radius:99px;overflow:hidden;margin-top:8px}.ship .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#00b386);border-radius:99px;transition:width .4s}
+.ship.done{background:var(--green-bg);color:#0b5c41}
+.tot{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:.88rem}
+.tot .big{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;padding-top:6px}
+.note{font-size:.76rem;color:var(--text-muted);background:#f1f3f8;border-radius:12px;padding:10px 12px;line-height:1.45}
+.warn{font-size:.83rem;background:var(--violet-bg);color:#3f1e9c;border-radius:12px;padding:10px 12px}
+.alert{font-size:.85rem;background:var(--amber-bg);color:#6b4000;border-radius:12px;padding:11px 13px}
+.alert.err{background:var(--red-bg);color:#7a1e14}.alert.ok{background:var(--green-bg);color:#0b5c41}
+/* pages */
+.two{display:grid;grid-template-columns:1fr 400px;gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--border);border-radius:22px;padding:22px 24px;margin-bottom:16px}
+.panel h2{margin:0 0 16px;font-size:1.12rem;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.panel h2 .n{background:var(--text);color:#fff;border-radius:10px;width:28px;height:28px;display:grid;place-items:center;font-size:.8rem}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}.fg .full{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-size:.8rem;font-weight:600;color:#3a4058}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;cursor:pointer}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:17px;height:17px;margin-top:2px;flex-shrink:0}
+.opt{display:flex;gap:12px;border:1px solid var(--line2);border-radius:16px;padding:14px 16px;cursor:pointer;align-items:flex-start;transition:all .15s}
+.opt:hover{border-color:var(--text)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg);box-shadow:0 0 0 3px rgba(43,89,255,.1)}
+.opts{display:grid;gap:10px}
+.sticky{position:sticky;top:150px}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:.86rem}
+table.t th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);border-bottom:1px solid var(--border);padding:10px 8px;font-weight:700}
+table.t td{border-bottom:1px solid var(--border);padding:12px 8px;vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t tr.click{cursor:pointer}table.t tr.click:hover td{background:#f7f8fc}
+.st{display:inline-block;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent-bg);color:var(--accent);white-space:nowrap}
+.st.g{background:var(--green-bg);color:var(--green)}.st.a{background:var(--amber-bg);color:var(--amber)}.st.r{background:var(--red-bg);color:var(--red)}.st.p{background:var(--violet-bg);color:var(--violet)}.st.n{background:#eef0f5;color:#5d6379}
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:5px;margin-bottom:20px;overflow-x:auto;width:fit-content;max-width:100%;scrollbar-width:none}
+.tabs a{padding:8px 16px;text-decoration:none;color:var(--text-muted);font-weight:600;border-radius:999px;white-space:nowrap;font-size:.87rem;transition:all .15s}
+.tabs a:hover{color:var(--text)}
+.tabs a.on{color:#fff;background:var(--text)}
+.steps{display:flex;gap:6px;margin:16px 0 6px;overflow-x:auto}
+.steps div{flex:1;min-width:88px;font-size:.74rem;padding-top:12px;border-top:4px solid #e7e9f0;color:var(--text-muted);border-radius:2px}
+.steps div.on{border-color:var(--accent);color:var(--text);font-weight:700}
+.msg{border:1px solid var(--border);border-radius:16px;padding:12px 14px;font-size:.85rem;margin-bottom:10px;background:#fff}
+.msg .h{font-size:.74rem;color:var(--text-muted);margin-bottom:5px;display:flex;justify-content:space-between;font-weight:600}
+.msg.wa{background:#eafbef;border-color:#c6efd2}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:20px;padding:18px 20px}.kpi b{font-size:2rem;display:block;letter-spacing:-.03em;line-height:1.1}.kpi span{font-size:.8rem;color:var(--text-muted)}
+.kpi:first-child{background:var(--text);color:#fff;border-color:var(--text)}.kpi:first-child span{color:#a6aecb}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:35;background:#1fc15b;color:#fff;border-radius:999px;padding:13px 18px;font-weight:700;text-decoration:none;box-shadow:0 14px 30px -10px rgba(31,193,91,.7);display:flex;gap:8px;align-items:center;font-size:.9rem;transition:transform .15s}
+.wa-float:hover{transform:translateY(-2px)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(140px);background:var(--text);color:#fff;padding:12px 20px;border-radius:999px;z-index:90;transition:transform .3s cubic-bezier(.2,.8,.2,1);font-size:.9rem;font-weight:600;box-shadow:var(--sh-lg)}
+.toast.show{transform:translateX(-50%)}
+.modal{position:fixed;inset:0;background:rgba(10,15,36,.55);z-index:80;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:36px 12px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:24px;max-width:880px;width:100%;padding:22px;box-shadow:var(--sh-lg)}
+.modal .mbar{display:flex;justify-content:space-between;gap:8px;margin-bottom:16px;align-items:center}
+.doc{border:1px solid var(--border);border-radius:14px;padding:32px;font-size:12.5px;color:#111}
+.doc .dhd{display:flex;justify-content:space-between;border-bottom:2px solid #0a0f24;padding-bottom:12px;margin-bottom:14px}
+.doc h1{font-size:20px;margin:0;color:#0a0f24;letter-spacing:-.02em}
+.doclogo{height:30px;filter:brightness(0)}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0}.doc th,.doc td{border-bottom:1px solid #e3e5ec;padding:6px 5px;text-align:left}.doc th{background:#f3f4f8;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+.doc .r{text-align:right}
+footer{background:var(--text);color:#a6aecb;padding:40px 24px;font-size:.85rem}
+footer b{color:#fff}
+footer .fw{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.empty{text-align:center;padding:40px 10px;color:var(--text-muted)}
+.hidden{display:none!important}
+@media (max-width:1100px){.hero2{grid-template-columns:1fr;padding:44px 36px}.hvis{display:none}.how,.cattiles{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.two{grid-template-columns:1fr}.sticky{position:static}.kpis{grid-template-columns:1fr 1fr}.hwrap{gap:14px}}
+@media (max-width:640px){
+ body{font-size:14.5px}
+ .hwrap{display:grid;grid-template-columns:auto 1fr;gap:10px 10px;padding:10px 14px}
+ .logomark{width:112px;height:26px}
+ .search{grid-column:1/-1;order:3;max-width:none}.search input{padding:11px 14px 11px 42px;font-size:.9rem}
+ .viewswitch a{padding:6px 9px;font-size:.74rem}.cartbtn{padding:9px 12px}.hideM{display:none}
+ nav.cats{padding:0 14px 10px}
+ main{padding:16px 14px 90px}
+ .topbar{font-size:.7rem;padding:6px 10px}.demo-ribbon{font-size:.7rem;padding:5px 8px}
+ .hero2{padding:30px 22px;border-radius:22px}.hero2 h1{font-size:2.15rem}.hero2 p{font-size:.95rem}.hstats{gap:18px;margin-top:24px}.hstats div b{font-size:1.1rem}
+ .how{grid-template-columns:1fr;gap:8px;margin-bottom:28px}.how div{padding:12px 14px}
+ .cattiles{gap:10px;margin-bottom:30px}.ctile{min-height:130px;padding:14px;border-radius:18px}.ctile b{font-size:.9rem}.ctile .arr{left:14px;bottom:12px;width:28px;height:28px}
+ .sechead h2{font-size:1.35rem}
+ .fg{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:10px}
+ .card{border-radius:18px;padding:6px}.card .im{border-radius:13px}.card .bd{padding:10px 6px 6px;gap:7px}.card h3{font-size:.84rem}.card .meta{flex-direction:column;align-items:flex-start}
+ .price b{font-size:1.1rem}.qtyrow{flex-direction:column}.stepper{justify-content:space-between}
+ .panel{padding:18px;border-radius:18px}.subchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .wa-float span{display:none}.wa-float{padding:14px}table.t{font-size:.8rem}.kpi b{font-size:1.5rem}
+}
+@media print{body *{visibility:hidden}#doc,#doc *{visibility:visible}#doc{position:absolute;left:0;top:0;width:100%;border:0;padding:0}.modal{position:static;background:none;padding:0;display:block;backdrop-filter:none}.modal .box{padding:0;box-shadow:none}}
+.num{white-space:nowrap}.viewswitch a{white-space:nowrap}
+@media (max-width:640px){.viewswitch{padding:3px}.viewswitch a{padding:6px 8px;font-size:.72rem}.hactions{gap:6px}.ctile img{top:auto;bottom:12px;translate:none;width:44%;border-radius:12px}}
+@media (max-width:380px){.logomark{width:92px}}
+/* ---- agregados ---- */
+.antes{display:block;font-size:.78rem;color:#9aa0b4}
+.price .vol{display:block;font-size:.78rem;color:var(--green);font-weight:700;margin-top:2px}
+.addb.inc{background:var(--green);border-color:var(--green)}
+.card .im{cursor:zoom-in}.card .lead .linkbtn{font-size:.78rem;color:var(--accent);font-weight:600;margin:0}
+.hchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}.hchips span{font-size:.76rem;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#dfe5ff;background:rgba(255,255,255,.05)}
+.hsub{font-size:.85rem!important;margin:14px 0 0!important}.hsub .linkbtn{color:#fff;font-size:.85rem;text-decoration:underline}
+.recov{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-bg);border:1px solid #d6defd;border-radius:16px;padding:12px 16px;margin-bottom:18px;font-size:.9rem}
+.benef{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:left}.benef div{border:1px solid var(--border);border-radius:14px;padding:10px;font-size:.74rem;color:var(--text-muted)}.benef b{display:block;color:var(--text);font-size:.8rem;margin-bottom:2px}
+.volb{margin-bottom:6px}
+.circ{list-style:none;margin:0;padding:0;display:grid;gap:10px}.circ li{display:flex;gap:10px;align-items:flex-start;font-size:.85rem}.circ i{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-style:normal;font-size:.72rem;font-weight:700;color:var(--text-muted)}
+.circ li.ok i{background:var(--green);border-color:var(--green);color:#fff}.circ li.now i{background:var(--text);border-color:var(--text);color:#fff}
+.why ul,.pub ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.why li b,.pub li b{display:block;font-size:.9rem}.why li span,.pub li span{font-size:.8rem;color:var(--text-muted)}
+.nov{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px;border-radius:16px;background:#f5f6fa}.nov img{width:60px;height:60px;border-radius:12px;object-fit:cover}.nov b{display:block;font-size:.85rem;margin:4px 0}
+.pub{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:28px;padding:40px;margin:56px 0 24px}
+.pub h2,.faq h2{font-size:2rem;letter-spacing:-.03em;margin:14px 0 10px;line-height:1.1}.pub p{color:var(--text-muted);margin:0 0 20px}
+.pub ul{grid-template-columns:1fr 1fr;gap:16px}.pub li{background:#f5f6fa;border-radius:16px;padding:16px}
+.eyebrow.dark{background:var(--accent-bg);border-color:#d6defd;color:var(--accent)}
+.faq{display:grid;grid-template-columns:1fr 1.5fr;gap:36px;margin:48px 0 0}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:16px;padding:0 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}.faq summary::after{content:"+";font-size:1.2rem;color:var(--accent)}.faq details[open] summary::after{content:"−"}
+.faq summary::-webkit-details-marker{display:none}.faq details p{margin:0 0 16px;color:var(--text-muted);font-size:.9rem}
+.ckq{max-width:none}.ckres{display:grid;gap:6px;margin-top:8px}.ckres button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--border);background:#fff;border-radius:14px;padding:8px 10px;cursor:pointer}.ckres button:hover{border-color:var(--accent)}.ckres img{width:42px;height:42px;border-radius:10px;object-fit:cover}.ckres button>span:nth-child(2){flex:1;font-size:.85rem}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.chip.on#noCuit{background:var(--text);color:#fff}
+.ficha{display:grid;grid-template-columns:1fr 1.3fr;gap:24px}.fim{background:#f3f5f9;border-radius:18px;overflow:hidden;aspect-ratio:1}.fim img{width:100%;height:100%;object-fit:cover}
+.acc{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;background:var(--green-bg);border-radius:14px;font-size:.9rem}
+.legaltxt h3{font-size:1rem;margin:16px 0 4px}.legaltxt p{margin:0;color:var(--text-muted);font-size:.9rem}
+.barra{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:34;width:min(760px,calc(100% - 24px));background:var(--text);color:#fff;border-radius:999px;box-shadow:var(--sh-lg);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.barra.show{transform:translate(-50%,0)}.barra .bw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 22px;font-size:.88rem}.barra .volok{color:#5ef0c0;font-weight:700}
+body.hasbar .wa-float{bottom:86px}body.hasbar main{padding-bottom:130px}
+.cookies{position:fixed;left:16px;bottom:16px;z-index:60;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--sh-lg);padding:16px 18px;width:min(340px,calc(100% - 32px));font-size:.85rem;display:none}.cookies.show{display:block}.cookies p{margin:4px 0 10px;color:var(--text-muted)}
+footer{padding:56px 24px 28px}.fcols{display:grid!important;grid-template-columns:1.2fr 1fr 1.6fr;gap:36px}.fcols h4{color:#fff;margin:0 0 12px;font-size:.95rem}.fcols a{display:block;color:#d2d7ea;text-decoration:none;margin-bottom:8px}.fcols a:hover{color:#fff}
+.fcontact{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;align-content:start}.fcontact h4,.fcontact p{grid-column:1/-1}.fcontact span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:#5ef0c0;margin-bottom:3px;font-weight:700}
+.logomark.light{background:#fff;margin-bottom:12px}
+.flegal{border-top:1px solid rgba(255,255,255,.1);margin-top:32px!important;padding-top:18px;font-size:.8rem;display:block!important}.flegal .linkbtn{color:#d2d7ea;font-size:.8rem;font-weight:500}
+@media print{.no-print{display:none!important}}
+@media (max-width:900px){.pub,.faq,.ficha{grid-template-columns:1fr}.fcols{grid-template-columns:1fr}.pub{padding:26px}}
+@media (max-width:640px){.benef{grid-template-columns:1fr}.pub ul{grid-template-columns:1fr}.pub h2,.faq h2{font-size:1.5rem}.barra{border-radius:18px;bottom:10px}.barra .bw{flex-direction:column;align-items:stretch;padding:10px 12px;text-align:center}.barra .bw>span:last-child{display:flex;gap:6px}.barra .bw .btn{flex:1}body.hasbar .wa-float{bottom:120px}.fcontact{grid-template-columns:1fr}.hchips span{font-size:.7rem}}
+body.hasbar footer{padding-bottom:100px}body.hasbar .toast.show{transform:translateX(-50%) translateY(-76px)}
+@media (max-width:640px){body.hasbar .toast.show{transform:translateX(-50%) translateY(-110px)}}
+.btn.wa{background:#1fc15b;border-color:#1fc15b;color:#fff}.btn.wa:hover{background:#17a84d;border-color:#17a84d}
+.wl{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:.9rem}.wl img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.wabub{white-space:pre-wrap;background:#e7fbe9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='1' cy='1' r='.6' fill='%23c6efd2'/%3E%3C/svg%3E");border:1px solid #c6efd2;border-radius:16px 16px 4px 16px;padding:12px 14px;font-size:.8rem;line-height:1.45;max-height:320px;overflow:auto;margin-bottom:14px;color:#10301c}
+.okic{width:64px;height:64px;border-radius:50%;background:#1fc15b;color:#fff;display:grid;place-items:center;margin:0 auto 14px}.okic svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+<div class="demo-ribbon">Prototipo navegable: los datos de ejemplo se guardan en este navegador. <button class="linkbtn" id="resetDemo">Reiniciar demo</button></div>
+<div class="topbar">Precios del día en <b>USD + IVA</b>, con referencia en pesos&nbsp; · &nbsp;Envío gratis desde <b id="tbFree"></b>&nbsp; · &nbsp;Factura A o B</div>
+<header class="main">
+  <div class="hwrap">
+    <a class="logo" href="#/" aria-label="Distrilab, inicio"><span class="logomark"></span></a>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscá por producto o código (ej. tips 200, 10050030000)" autocomplete="off">
+      <div class="sugg" id="sugg"></div>
+    </div>
+    <div class="hactions">
+      <div class="viewswitch"><a href="#/" id="vsClient" class="on">Tienda</a><a href="#/cuenta" id="vsAcc" class="hidden">Mi cuenta</a><a href="#/admin" id="vsAdmin">Panel</a></div>
+      <button class="btn primary cartbtn" id="openCart" aria-label="Abrir carrito"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="hideM">Carrito</span><span class="badge" id="cartCount">0</span></button>
+    </div>
+  </div>
+  <nav class="cats" id="cats"></nav>
+</header>
+<main id="view"></main>
+<footer><div class="fw fcols">
+  <div><span class="logomark light"></span><p>Insumos y reactivos para laboratorios, hospitales, universidades e industria. Stock propio en Río Cuarto y envíos a todo el país.</p></div>
+  <div><h4>Navegación</h4><a href="#/">Catálogo y precios</a><a href="#/" onclick="setTimeout(()=>document.getElementById('sector-publico')&&document.getElementById('sector-publico').scrollIntoView(),50)">Sector público</a><a href="#/" onclick="setTimeout(()=>document.getElementById('preguntas')&&document.getElementById('preguntas').scrollIntoView(),50)">Preguntas frecuentes</a><a href="javascript:A.volume(null)">Hacé una consulta</a><a href="javascript:A.distrib()">Sumate como distribuidor</a></div>
+  <div class="fcontact"><h4>¿Con quién hablar?</h4><div><span>Consultas, precios y pedidos</span><a target="_blank" rel="noopener" href="https://wa.me/5493584867666">WhatsApp +54 9 358 486-7666</a></div><div><span>Instituciones, licitaciones y órdenes de compra</span><a href="mailto:infodistrilabinsumos@gmail.com">infodistrilabinsumos@gmail.com</a></div><div><span>Facturas, pagos y retenciones</span><a href="mailto:infodistrilabinsumos@gmail.com">infodistrilabinsumos@gmail.com</a></div><div><span>Entregas y retiros</span><a target="_blank" rel="noopener" href="https://wa.me/5493584867666">WhatsApp +54 9 358 486-7666</a></div><p class="small">Río Cuarto, Córdoba · Lunes a viernes, de 8 a 17 h</p></div>
+</div><div class="fw flegal">© 2026 Distrilab · Todos los derechos reservados · <button class="linkbtn" onclick="A.legal('terminos')">Términos y condiciones</button> · <button class="linkbtn" onclick="A.legal('arrep')">Botón de arrepentimiento</button> · <button class="linkbtn" onclick="A.legal('cookies')">Preferencias de cookies</button> · <span>Prototipo funcional</span></div></footer>
+<div class="barra" id="barra"></div>
+<div class="cookies" id="cookies"><b>Usamos cookies</b><p>Para recordar tu carrito y medir el uso del sitio. Podés elegir cuáles aceptar.</p><div><button class="btn sm primary" onclick="A.cookies('ok')">Aceptar todas</button> <button class="btn sm" onclick="A.cookies('min')">Solo necesarias</button></div></div>
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" href="https://wa.me/5493584867666"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg><span>¿Dudas? WhatsApp</span></a>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito"></aside>
+<div class="modal" id="modal"><div class="box"><div class="mbar"><b id="mTitle"></b><div><button class="btn primary sm" id="mPrint">Descargar PDF</button> <button class="btn sm" id="mClose">Cerrar</button></div></div><div id="doc"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>window.CATALOG=[
+{
+"id": "2191",
+"name": "Probeta, graduada, vidrio borosilicato 3.3",
+"sku": "20020010000",
+"cat": "MATERIAL DE VIDRIO",
+"sub": "Probeta",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/35.jpg",
+"variants": [
+{
+"id": "2194",
+"label": "50 mL",
+"sku": "20020010000",
+"usd": 5.94
+},
+{
+"id": "2195",
+"label": "1000 mL",
+"sku": "20020020000",
+"usd": 33.73
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": true
+},
+{
+"id": "2186",
+"name": "Erlenmeyer, vidrio borosilicato 3.3",
+"sku": "20010010000",
+"cat": "MATERIAL DE VIDRIO",
+"sub": "Erlenmeyer",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/37.png",
+"variants": [
+{
+"id": "2189",
+"label": "50 mL",
+"sku": "20010010000",
+"usd": 4.98
+},
+{
+"id": "2190",
+"label": "1000 mL",
+"sku": "20010020000",
+"usd": 16.87
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": true
+},
+{
+"id": "190",
+"name": "Tubos para centrífuga de 15ml – ESTERILES",
+"sku": "10060010000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tubos para centrífuga",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/2.jpg",
+"variants": [
+{
+"id": "2119",
+"label": "Pack x 100 unidades",
+"sku": "10060010000",
+"usd": 22.26
+},
+{
+"id": "2120",
+"label": "Pack x 2000 unidades",
+"sku": "10060020000",
+"usd": 371.07
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": true
+},
+{
+"id": "189",
+"name": "Tubos para centrífuga de 50ml – ESTERILES",
+"sku": "10060030000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tubos para centrífuga",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/4.jpg",
+"variants": [
+{
+"id": "2132",
+"label": "Pack x 25 unidades",
+"sku": "10060030000",
+"usd": 9.04
+},
+{
+"id": "2133",
+"label": "Caja x 500 unidades",
+"sku": "10060040000",
+"usd": 150.75
+}
+],
+"iva": 21,
+"stock": "confirm",
+"lead": "5–10 días hábiles",
+"controlled": false,
+"offer": false,
+"new": true
+},
+{
+"id": "188",
+"name": "Microtubos tipo Eppendorf de 1,5ml, fondo cónico, bolsa x 500 unidades",
+"sku": "10020010000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Microtubos para centrífuga",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/21.png",
+"variants": [
+{
+"id": "188",
+"label": "bolsa x 500 unidades",
+"sku": "10020010000",
+"usd": 8.12
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "187",
+"name": "Microtubos tipo Eppendorf de 2,0ml, fondo redondo, bolsa x 500 unidades",
+"sku": "10020020000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tubos para centrífuga",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/22.jpg",
+"variants": [
+{
+"id": "187",
+"label": "bolsa x 500 unidades",
+"sku": "10020020000",
+"usd": 11.88
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "186",
+"name": "Microtubos tipo Eppendorf de 5,0ml, fondo redondo, bolsa x 300 unidades",
+"sku": "10020030000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Microtubos para centrífuga",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/23.png",
+"variants": [
+{
+"id": "186",
+"label": "bolsa x 300 unidades",
+"sku": "10020030000",
+"usd": 30.67
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "185",
+"name": "Tips blancos cortos de 10 uL, bolsa x 1000 unidades",
+"sku": "10050010000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips sin filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/25.png",
+"variants": [
+{
+"id": "185",
+"label": "bolsa x 1000 unidades",
+"sku": "10050010000",
+"usd": 9.21
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "184",
+"name": "Tips blancos largos de 10 uL, bolsa x 1000 unidades",
+"sku": "10050020000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips sin filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/24.jpg",
+"variants": [
+{
+"id": "184",
+"label": "bolsa x 1000 unidades",
+"sku": "10050020000",
+"usd": 9.21
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "183",
+"name": "Tips amarillos sin corona de 200 uL, bolsa x 1000 unidades",
+"sku": "10050030000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips sin filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/27.png",
+"variants": [
+{
+"id": "183",
+"label": "bolsa x 1000 unidades",
+"sku": "10050030000",
+"usd": 6.96
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "182",
+"name": "Tips amarillos con corona de 200 uL, bolsa x 1000 unidades",
+"sku": "10050040000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips sin filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/26.jpg",
+"variants": [
+{
+"id": "182",
+"label": "bolsa x 1000 unidades",
+"sku": "10050040000",
+"usd": 6.96
+}
+],
+"iva": 21,
+"stock": "confirm",
+"lead": "5–10 días hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "181",
+"name": "Tips azules sin corona de 1000 uL, bolsa x 500 unidades",
+"sku": "10050050000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips sin filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/29.jpg",
+"variants": [
+{
+"id": "181",
+"label": "bolsa x 500 unidades",
+"sku": "10050050000",
+"usd": 9.2
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "180",
+"name": "Tips azules con corona de 1000 uL, bolsa x 500 unidades",
+"sku": "10050060000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips sin filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/28.jpg",
+"variants": [
+{
+"id": "180",
+"label": "bolsa x 500 unidades",
+"sku": "10050060000",
+"usd": 5.8
+}
+],
+"iva": 21,
+"stock": "out",
+"lead": "Sin fecha",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "179",
+"name": "Tips blancos universales de 5000 uL, bolsa x 300 unidades",
+"sku": "10050070000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips sin filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/30.jpg",
+"variants": [
+{
+"id": "179",
+"label": "bolsa x 300 unidades",
+"sku": "10050070000",
+"usd": 61.33
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "178",
+"name": "Tips blancos cortos de 10 uL, en rack x 96 unidades",
+"sku": "10050080000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tubos para centrífuga",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/31.png",
+"variants": [
+{
+"id": "178",
+"label": "rack x 96 unidades",
+"sku": "10050080000",
+"usd": 9.58
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "177",
+"name": "Tips amarillos de 200 uL, en rack x 96 unidades",
+"sku": "10050090000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips sin filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/33.png",
+"variants": [
+{
+"id": "177",
+"label": "rack x 96 unidades",
+"sku": "10050090000",
+"usd": 9.58
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "176",
+"name": "Tips blancos universal de 10 uL, con filtro, bolsa x 1000 unidades",
+"sku": "10040010000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips con filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/44.png",
+"variants": [
+{
+"id": "176",
+"label": "bolsa x 1000 unidades",
+"sku": "10040010000",
+"usd": 40.25
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "175",
+"name": "Tips amarillos universal de 200 uL, con filtro, bolsa x 1000 unidades",
+"sku": "10040020000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips con filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/43.png",
+"variants": [
+{
+"id": "175",
+"label": "bolsa x 1000 unidades",
+"sku": "10040020000",
+"usd": 47.92
+}
+],
+"iva": 21,
+"stock": "confirm",
+"lead": "5–10 días hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "174",
+"name": "Tips blancos de 10 uL, con filtro, en rack x 96 unidades",
+"sku": "10040040000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips con filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/31-1.png",
+"variants": [
+{
+"id": "2151",
+"label": "Largos",
+"sku": "10040050000",
+"usd": 9.58
+},
+{
+"id": "2150",
+"label": "Cortos",
+"sku": "10040040000",
+"usd": 9.58
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "173",
+"name": "Tips amarillos de 200 uL, con filtro, en rack x 96 unidades",
+"sku": "10040060000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips con filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/33.png",
+"variants": [
+{
+"id": "173",
+"label": "rack x 96 unidades",
+"sku": "10040060000",
+"usd": 9.58
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "172",
+"name": "Tips azules de 1000 uL, con filtro, en rack x 100 unidades",
+"sku": "10040070000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Tips con filtro",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/42.png",
+"variants": [
+{
+"id": "172",
+"label": "rack x 100 unidades",
+"sku": "10040070000",
+"usd": 9.58
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "171",
+"name": "Pipetas de transferencia (Pasteur), graduada NO ESTERIL, bolsa x 500 unidades",
+"sku": "10030010000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Pipetas Pasteur",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/40.png",
+"variants": [
+{
+"id": "2146",
+"label": "3 mL",
+"sku": "10030040000",
+"usd": 55.58
+},
+{
+"id": "2145",
+"label": "1 mL",
+"sku": "10030010000",
+"usd": 55.58
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "170",
+"name": "Pipetas de transferencia (Pasteur), graduada ESTERIL, bolsa x 500 unidades",
+"sku": "10030030000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Pipetas Pasteur",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/39.png",
+"variants": [
+{
+"id": "2142",
+"label": "1 mL",
+"sku": "10030030000",
+"usd": 20.13
+},
+{
+"id": "2143",
+"label": "3 mL",
+"sku": "10030020000",
+"usd": 21.85
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": true,
+"new": false
+},
+{
+"id": "168",
+"name": "Placas de Petri 90×15, estériles",
+"sku": "DL-168",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Placas de Petri",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/16.jpg",
+"variants": [
+{
+"id": "2138",
+"label": "caja x 500 unidades",
+"sku": "",
+"usd": 104.36
+},
+{
+"id": "2139",
+"label": "pack x 1000 unidades",
+"sku": "",
+"usd": 208.72
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "167",
+"name": "Espátula Drigalski, en forma de L, estéril, bolsa individual, pack x 100 unidades",
+"sku": "10040030000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Placas de Petri",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/41.png",
+"variants": [
+{
+"id": "167",
+"label": "pack x 100 unidades",
+"sku": "10040030000",
+"usd": 14.57
+}
+],
+"iva": 21,
+"stock": "confirm",
+"lead": "5–10 días hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "166",
+"name": "Placa cultivo 6-well, fondo plano, estéril, con tapa, sin tratamiento de superficie",
+"sku": "10010010000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Cultivo celular",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/9.jpg",
+"variants": [
+{
+"id": "166",
+"label": "Unidad",
+"sku": "10010010000",
+"usd": 2.68
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "165",
+"name": "Placa cultivo 96-well, fondo plano, estéril, con tapa, sin tratamiento de superficie",
+"sku": "10010020000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Cultivo celular",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/6.jpg",
+"variants": [
+{
+"id": "165",
+"label": "Unidad",
+"sku": "10010020000",
+"usd": 2.68
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "163",
+"name": "Botella cultivo celular, con tratamiento superficie, tapa con filtro, estéril",
+"sku": "10010030000",
+"cat": "MATERIAL PLÁSTICO",
+"sub": "Cultivo celular",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/10.jpg",
+"variants": [
+{
+"id": "2159",
+"label": "25 cm² (Pack x 10 unidades)",
+"sku": "10010030000",
+"usd": 30.28
+},
+{
+"id": "2160",
+"label": "75 cm² (Pack x 5 unidades)",
+"sku": "10010040000",
+"usd": 31.43
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "158",
+"name": "Acetonitrilo HPLC x 2,5 litros",
+"sku": "40010010000",
+"cat": "QUÍMICA",
+"sub": "HPLC",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/1.png",
+"variants": [
+{
+"id": "158",
+"label": "x 2,5 litros",
+"sku": "40010010000",
+"usd": 99.49
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": true,
+"offer": false,
+"new": false
+},
+{
+"id": "157",
+"name": "Metanol HPLC x 2,5 litros",
+"sku": "40010020000",
+"cat": "QUÍMICA",
+"sub": "HPLC",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/1.png",
+"variants": [
+{
+"id": "157",
+"label": "x 2,5 litros",
+"sku": "40010020000",
+"usd": 38.43
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": true,
+"offer": false,
+"new": false
+},
+{
+"id": "156",
+"name": "Agua HPLC x 2,5 litros",
+"sku": "40010030000",
+"cat": "QUÍMICA",
+"sub": "HPLC",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/1.png",
+"variants": [
+{
+"id": "156",
+"label": "x 2,5 litros",
+"sku": "40010030000",
+"usd": 40.49
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "154",
+"name": "Solución Buffer de Calibración",
+"sku": "40020010000",
+"cat": "QUÍMICA",
+"sub": "Buffers y soluciones volumétricas",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/15.png",
+"variants": [
+{
+"id": "2164",
+"label": "pH 4,00 ± 0,02",
+"sku": "40020010000",
+"usd": 17.63
+},
+{
+"id": "2165",
+"label": "pH 7,00 ± 0,02",
+"sku": "40020020000",
+"usd": 18.95
+}
+],
+"iva": 21,
+"stock": "confirm",
+"lead": "5–10 días hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "152",
+"name": "Ácido Clorhídrico",
+"sku": "40020030000",
+"cat": "QUÍMICA",
+"sub": "Buffers y soluciones volumétricas",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/15-1.png",
+"variants": [
+{
+"id": "2167",
+"label": "0.1 N",
+"sku": "40020030000",
+"usd": 12.96
+},
+{
+"id": "2168",
+"label": "1 N",
+"sku": "40020040000",
+"usd": 14.96
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": true,
+"offer": false,
+"new": false
+},
+{
+"id": "151",
+"name": "Ciclohexano 99% RA",
+"sku": "40030010000",
+"cat": "QUÍMICA",
+"sub": "Solventes analíticos",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/13.png",
+"variants": [
+{
+"id": "151",
+"label": "Unidad",
+"sku": "40030010000",
+"usd": 23.45
+}
+],
+"iva": 21,
+"stock": "out",
+"lead": "Sin fecha",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "150",
+"name": "Metanol Anhidro RA (ACS) x 1 litro",
+"sku": "40030020000",
+"cat": "QUÍMICA",
+"sub": "Solventes analíticos",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/13.png",
+"variants": [
+{
+"id": "150",
+"label": "x 1 litro",
+"sku": "40030020000",
+"usd": 12.78
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": true,
+"offer": false,
+"new": false
+},
+{
+"id": "149",
+"name": "2,3,5 – Trifeniltetrazolio Cloruro RA x 10 gramos",
+"sku": "40040010000",
+"cat": "QUÍMICA",
+"sub": "Colorantes e indicadores",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/14.png",
+"variants": [
+{
+"id": "149",
+"label": "x 10 gramos",
+"sku": "40040010000",
+"usd": 107.93
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "148",
+"name": "Fenolftaleina RA (ACS) x 25 gramos",
+"sku": "40040020000",
+"cat": "QUÍMICA",
+"sub": "Colorantes e indicadores",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/12.png",
+"variants": [
+{
+"id": "148",
+"label": "x 25 gramos",
+"sku": "40040020000",
+"usd": 17.21
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "147",
+"name": "Aceite de Inmersión x100ml",
+"sku": "40050010000",
+"cat": "QUÍMICA",
+"sub": "Químicos de uso general en laboratorio",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/13.png",
+"variants": [
+{
+"id": "147",
+"label": "x100ml",
+"sku": "40050010000",
+"usd": 15.26
+}
+],
+"iva": 21,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "146",
+"name": "Cloruro de Sodio RA (ACS)",
+"sku": "40050020000",
+"cat": "QUÍMICA",
+"sub": "Químicos de uso general en laboratorio",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/12.png",
+"variants": [
+{
+"id": "2180",
+"label": "x 500g",
+"sku": "40050020000",
+"usd": 13.52
+},
+{
+"id": "2181",
+"label": "x 1000g",
+"sku": "40050030000",
+"usd": 18.25
+}
+],
+"iva": 21,
+"stock": "confirm",
+"lead": "5–10 días hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "145",
+"name": "Extracto De Malta Agar Base x 100g",
+"sku": "30040010000",
+"cat": "MEDIOS DE CULTIVO",
+"sub": "Medio de cultivo deshidratados microbiológicos",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/18.png",
+"variants": [
+{
+"id": "145",
+"label": "x 100g",
+"sku": "30040010000",
+"usd": 107.93
+}
+],
+"iva": 10.5,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "144",
+"name": "MacConkey Caldo x 500g",
+"sku": "30040020000",
+"cat": "MEDIOS DE CULTIVO",
+"sub": "Medio de cultivo deshidratados microbiológicos",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/18.png",
+"variants": [
+{
+"id": "144",
+"label": "x 500g",
+"sku": "30040020000",
+"usd": 214.29
+}
+],
+"iva": 10.5,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "143",
+"name": "Listeria Suplemento Selectivo para Agar Listeria según Ottaviani y Agosti, x 5 viales",
+"sku": "30050010000",
+"cat": "MEDIOS DE CULTIVO",
+"sub": "Suplementos y antibióticos",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/19.png",
+"variants": [
+{
+"id": "143",
+"label": "x 5 viales",
+"sku": "30050010000",
+"usd": 167.49
+}
+],
+"iva": 10.5,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "142",
+"name": "Agar Bacteriologico Polvo, x 500g",
+"sku": "30010010000",
+"cat": "MEDIOS DE CULTIVO",
+"sub": "Bases e ingredientes",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/18-1.png",
+"variants": [
+{
+"id": "142",
+"label": "x 500g",
+"sku": "30010010000",
+"usd": 424.32
+}
+],
+"iva": 10.5,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "141",
+"name": "Acido Borico – Biologia Molecular, x 500g",
+"sku": "30020010000",
+"cat": "MEDIOS DE CULTIVO",
+"sub": "Biología molecular proteómica",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/19-1.png",
+"variants": [
+{
+"id": "141",
+"label": "x 500g",
+"sku": "30020010000",
+"usd": 71.24
+}
+],
+"iva": 10.5,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "140",
+"name": "Kit de Extraccion de ADN en Plantas (Metodo CTAB) HiPurA, x 50 tests",
+"sku": "30020020000",
+"cat": "MEDIOS DE CULTIVO",
+"sub": "Biología molecular proteómica",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/20.png",
+"variants": [
+{
+"id": "140",
+"label": "x 50 tests",
+"sku": "30020020000",
+"usd": 183.45
+}
+],
+"iva": 10.5,
+"stock": "ok",
+"lead": "24–48 h hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+},
+{
+"id": "139",
+"name": "Murashige & Skoog Medio con Calcio Cloruro, Vitaminas y Sacarosa, sin Agar, 10 x 1 litro",
+"sku": "30030010000",
+"cat": "MEDIOS DE CULTIVO",
+"sub": "Cultivo celular-cultivo de plantas-otros",
+"img": "https://www.distrilab.com.ar/wp-content/uploads/2026/09/19-1.png",
+"variants": [
+{
+"id": "139",
+"label": "x 1 litro",
+"sku": "30030010000",
+"usd": 86.67
+}
+],
+"iva": 10.5,
+"stock": "confirm",
+"lead": "5–10 días hábiles",
+"controlled": false,
+"offer": false,
+"new": false
+}
+];</script>
+<script>'use strict';
+const KEY = 'distrilab-proto-v1';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const nf2 = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const nf0 = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 });
+const usd = (n) => 'US$ ' + nf2.format(n);
+const ars = (n) => '$ ' + nf0.format(Math.round(n));
+const r2 = (n) => Math.round(n * 100) / 100;
+const nowIso = () => new Date().toISOString();
+const fdate = (iso, time = true) => { const d = new Date(iso); return d.toLocaleDateString('es-AR') + (time ? ' ' + d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) : ''); };
+const daysAgo = (n, h = 10) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(h, 15, 0, 0); return d.toISOString(); };
+const uid = () => Math.random().toString(36).slice(2, 10);
+
+const STOCK = { ok: 'Disponible', confirm: 'A confirmar', out: 'Sin stock' };
+const COM = ['Recibido', 'En revisión', 'Documentación pendiente', 'Confirmado', 'Cancelado'];
+const PAY = ['Sin facturar', 'Pendiente de pago', 'Pagado'];
+const LOG = ['Sin preparar', 'En preparación', 'Despachado'];
+const ITEM = ['OK', 'A confirmar', 'Faltante', 'Requiere habilitación', 'Habilitación aprobada', 'Habilitación rechazada'];
+const BILLABLE = ['OK', 'Habilitación aprobada'];
+const CLIENT_STEPS = ['Recibido', 'En revisión', 'Confirmado', 'Pendiente de pago', 'Pagado', 'En preparación', 'Despachado'];
+const MAIN_CATS = ['MATERIAL DE VIDRIO', 'MATERIAL PLÁSTICO', 'QUÍMICA', 'MEDIOS DE CULTIVO'];
+const DEMO_EMAIL = 'compras@hospitalrio4.gob.ar';
+
+let S;
+let F = { cat: null, sub: null, special: null, q: '', hl: null };
+let submitting = false;
+let shipQuote = null;
+
+/* ---------- datos ---------- */
+function prod(id) {
+  const base = CATALOG.find((p) => p.id === String(id));
+  if (!base) return null;
+  return Object.assign({}, base, (S && S.prodOv[id]) || {});
+}
+function snapLine(pid, vid, qty) {
+  const p = prod(pid); const v = p.variants.find((x) => x.id === vid) || p.variants[0];
+  return { pid: p.id, vid: v.id, name: p.name, sku: v.sku || p.sku, label: v.label, img: p.img, qty, qtyOk: qty, usd: v.usd, iva: p.iva, controlled: p.controlled, stock: p.stock, lead: p.lead,
+    status: p.controlled ? 'Requiere habilitación' : p.stock === 'confirm' ? 'A confirmar' : p.stock === 'out' ? 'Faltante' : 'OK' };
+}
+function totals(lines, useOk = false, filter = null) {
+  const by = {}; let net = 0;
+  lines.forEach((l) => {
+    if (filter && !filter(l)) return;
+    const q = useOk ? l.qtyOk : l.qty; const n = r2(l.usd * q);
+    net += n; by[l.iva] = (by[l.iva] || 0) + n;
+  });
+  const ivaBy = {}; let iva = 0;
+  Object.keys(by).forEach((k) => { ivaBy[k] = r2(by[k] * k / 100); iva += ivaBy[k]; });
+  return { net: r2(net), netBy: by, ivaBy, iva: r2(iva), total: r2(net + iva) };
+}
+const volMin = () => Number(S.cfg.volMin || 600);
+const volPct = () => Number(S.cfg.volPct || 10);
+const volPrice = (u) => r2(u * (1 - volPct() / 100));
+const rawCart = () => S.cart.map((c) => snapLine(c.pid, c.vid, c.qty));
+const rawNet = () => rawCart().reduce((a, l) => a + l.usd * l.qty, 0);
+const cartLines = () => { const ls = rawCart(); const net = ls.reduce((a, l) => a + l.usd * l.qty, 0); if (net >= volMin()) ls.forEach((l) => { l.list = l.usd; l.usd = volPrice(l.usd); l.vol = true; }); return ls; };
+const WA = '5493584867666';
+const waLink = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const inCart = (pid) => S.cart.filter((c) => String(c.pid) === String(pid)).reduce((a, c) => a + c.qty, 0);
+const freeMin = () => Number(S.cfg.freeShipUsd);
+
+function mkBuyer(o) {
+  return Object.assign({ name: '', email: '', phone: '', type: 'empresa', org: '', expediente: '', billOther: false, billName: '', billCuit: '', cuit: '', company: '', ivaCond: 'Responsable inscripto', fiscalAddr: '', sameAddr: true, shipAddr: '', shipCity: '', shipProv: 'Córdoba', cp: '', receiver: '', hours: '' }, o);
+}
+const hospital = mkBuyer({ name: 'Mariela Sosa', email: DEMO_EMAIL, phone: '+54 9 358 412-3344', type: 'publico', org: 'Hospital Regional San Antonio de Padua', expediente: 'Exp. 0425-118/26', billOther: true, billName: 'Ministerio de Salud de la Provincia de Córdoba', billCuit: '30-99925343-8', cuit: '27-28444555-1', company: 'Hospital Regional San Antonio de Padua', ivaCond: 'Exento', fiscalAddr: 'Av. Rosario de Santa Fe 650, Córdoba', sameAddr: false, shipAddr: 'Guardias Nacionales 1027 - Laboratorio central', shipCity: 'Río Cuarto', shipProv: 'Córdoba', cp: '5800', receiver: 'Bioq. Laura Ferreyra', hours: 'Lun a vie 8 a 13 h' });
+const bioc = mkBuyer({ name: 'Diego Paredes', email: 'compras@biocordoba.com.ar', phone: '+54 9 351 600-1122', type: 'empresa', cuit: '30-71655432-9', company: 'Laboratorio Biocórdoba SRL', ivaCond: 'Responsable inscripto', fiscalAddr: 'Bv. San Juan 1450, Córdoba', sameAddr: true, cp: '5000', shipCity: 'Córdoba' });
+
+function findP(txt) { return CATALOG.find((p) => p.name.includes(txt)); }
+function seedLine(txt, qty, vIdx = 0) { const p = findP(txt); return snapLine(p.id, p.variants[Math.min(vIdx, p.variants.length - 1)].id, qty); }
+function newOrder(num, date, buyer, lines, extra = {}) {
+  return Object.assign({ num, date, token: uid(), buyer, lines, note: '', rate: { value: 1462.5, date, source: 'Banco Nación · billete vendedor' },
+    ship: { mode: 'transporte', label: 'Transporte habitual', costArs: null, status: 'A confirmar' }, com: 'Recibido', pay: 'Sin facturar', log: 'Sin preparar',
+    confirmed: null, invoice: null, tracking: '', history: [{ date, who: 'Cliente', text: 'Pedido enviado desde la web', visible: true }] }, extra);
+}
+function defaults() {
+  const o1 = newOrder('DL-001044', daysAgo(9), hospital, [seedLine('Tips amarillos sin corona', 20), seedLine('Microtubos tipo Eppendorf de 1,5ml', 10), seedLine('Placas de Petri', 2)], { com: 'Confirmado', pay: 'Pagado', log: 'Despachado', tracking: 'Andreani 360000812345', invoice: { number: 'B-0003-00000871', method: 'Transferencia', date: daysAgo(8) }, ship: { mode: 'andreani', label: 'Andreani a domicilio', costArs: 0, status: 'Bonificado' } });
+  o1.confirmed = { rate: 1460, shipArs: 0, date: daysAgo(8) };
+  o1.history.push({ date: daysAgo(8, 12), who: 'Agustín', text: 'Pedido confirmado. Factura B-0003-00000871 enviada.', visible: true }, { date: daysAgo(7, 9), who: 'Agustín', text: 'Pago por transferencia registrado.', visible: true }, { date: daysAgo(6, 16), who: 'Depósito', text: 'Despachado por Andreani. Seguimiento 360000812345.', visible: true });
+  const o2 = newOrder('DL-001045', daysAgo(2), bioc, [seedLine('Acetonitrilo HPLC', 4), seedLine('Agua HPLC', 6), seedLine('Fenolftaleina', 2)], { com: 'Confirmado', pay: 'Pendiente de pago', invoice: { number: 'A-0003-00001234', method: 'Mercado Pago', link: 'https://mpago.la/demo-1234', date: daysAgo(1) } });
+  o2.lines[0].status = 'Habilitación aprobada'; o2.confirmed = { rate: 1471, shipArs: 18500, date: daysAgo(1) };
+  o2.ship = { mode: 'transporte', label: 'Transporte habitual: Vía Cargo', costArs: 18500, status: 'Confirmado' };
+  o2.history.push({ date: daysAgo(1, 11), who: 'Agustín', text: 'Habilitación SEDRONAR verificada. Factura A-0003-00001234 y link de Mercado Pago enviados.', visible: true });
+  const o3 = newOrder('DL-001046', daysAgo(0, 9), hospital, [seedLine('Tips azules con corona', 12), seedLine('Ácido Clorhídrico', 3), seedLine('Pipetas de transferencia (Pasteur), graduada ESTERIL', 2), seedLine('Botella cultivo celular', 1)], { com: 'Documentación pendiente' });
+  o3.lines[3].status = 'A confirmar';
+  o3.history.push({ date: daysAgo(0, 10), who: 'Agustín', text: 'Para el Ácido Clorhídrico necesitamos la constancia de inscripción en SEDRONAR/RENPRE. Podés subirla desde Mi cuenta → Documentación.', visible: true });
+  return {
+    cart: [], cartNote: '', cartToken: uid(), user: null,
+    users: [{ email: DEMO_EMAIL, pass: 'demo', profile: hospital }, { email: bioc.email, pass: 'demo', profile: bioc }],
+    orders: [o3, o2, o1],
+    quotes: [{ num: 'CV-0212', date: daysAgo(1, 15), pid: findP('Tips amarillos sin corona').id, vid: findP('Tips amarillos sin corona').variants[0].id, qty: 200, note: 'Compra anual para 3 laboratorios. ¿Precio especial?', contact: 'compras@biocordoba.com.ar', status: 'Pendiente', reply: null }],
+    docs: [{ email: DEMO_EMAIL, type: 'Constancia de CUIT', name: 'constancia-cuit-hospital.pdf', status: 'Aprobada', date: daysAgo(30) }],
+    notif: [{ key: 'DL-001046:recibido:email', order: 'DL-001046', ch: 'Correo', to: DEMO_EMAIL, text: 'Recibimos tu pedido DL-001046. Lo estamos revisando.', date: daysAgo(0, 9), status: 'Enviado' }, { key: 'DL-001046:recibido:wa', order: 'DL-001046', ch: 'WhatsApp', to: hospital.phone, text: 'Distrilab: recibimos tu pedido DL-001046. Te avisamos cuando esté confirmado.', date: daysAgo(0, 9), status: 'Enviado' }],
+    prodOv: {}, seq: { order: 1047, quote: 213, budget: 88 },
+    cfg: { rate: 1475, rateDate: daysAgo(0, 9), rateSource: 'Banco Nación · billete vendedor', rateMode: 'Automática', simFail: false, freeShipUsd: 300, rateLog: [{ date: daysAgo(0, 9), value: 1475, source: 'Banco Nación (automática)' }, { date: daysAgo(1, 9), value: 1471, source: 'Banco Nación (automática)' }, { date: daysAgo(2, 9), value: 1462.5, source: 'Banco Nación (automática)' }] },
+  };
+}
+function load() { try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; } if (!S || !S.cfg) S = defaults(); }
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+function me() { return S.users.find((u) => u.email === S.user); }
+function notify(key, order, ch, to, text) {
+  if (S.notif.some((n) => n.key === key)) return false;
+  S.notif.unshift({ key, order, ch, to, text, date: nowIso(), status: 'Enviado' }); return true;
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2600); }
+
+/* ---------- header ---------- */
+function renderCats() {
+  const n = (c) => CATALOG.filter((p) => p.cat === c).length;
+  const chips = [`<button class="chip ${!F.cat && !F.special && !F.q ? 'on' : ''}" onclick="A.filter(null)">Todo (${CATALOG.length})</button>`,
+    `<button class="chip ${F.special === 'new' ? 'on' : ''}" onclick="A.filter('new')">Novedades</button>`,
+    `<button class="chip offer ${F.special === 'offer' ? 'on' : ''}" onclick="A.filter('offer')">Ofertas</button>`]
+    .concat(MAIN_CATS.map((c) => `<button class="chip ${F.cat === c ? 'on' : ''}" onclick="A.filter('cat','${c}')">${cap(c)} (${n(c)})</button>`));
+  $('#cats').innerHTML = chips.join('');
+}
+const cap = (s) => s.charAt(0) + s.slice(1).toLowerCase();
+function renderHeader() {
+  const count = S.cart.reduce((a, c) => a + c.qty, 0);
+  $('#cartCount').textContent = count;
+  $('#tbFree').textContent = usd(freeMin()) + ' + IVA';
+  const r = route()[0];
+  $('#vsClient').classList.toggle('on', !['cuenta', 'admin'].includes(r));
+  $('#vsAcc').classList.toggle('on', r === 'cuenta');
+  $('#vsAdmin').classList.toggle('on', r === 'admin');
+  $('#cats').classList.toggle('hidden', r === 'admin');
+  $('#waFloat').classList.toggle('hidden', r === 'admin');
+  $('#waFloat').href = waLink(waCartText());
+  const bar = $('#barra'); const showBar = S.cart.length && (!r || r === 'ok' && false);
+  bar.classList.toggle('show', !!showBar); document.body.classList.toggle('hasbar', !!showBar);
+  if (showBar) { const t = totals(cartLines()); bar.innerHTML = `<div class="bw"><span><b>Tu presupuesto</b> · ${count} unidad${count > 1 ? 'es' : ''} · <b class="num">${usd(t.net)}</b> + IVA${t.net >= volMin() ? ' · <span class="volok">precio por volumen</span>' : ''}</span><span><button class="btn sm light" onclick="A.openCart()">Ver detalle</button> <button class="btn sm wa" onclick="A.checkout()">Enviar por WhatsApp</button></span></div>`; }
+  renderCats();
+}
+
+/* ---------- búsqueda ---------- */
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function matches(p, q) {
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  const hay = norm(p.name + ' ' + p.sku + ' ' + p.sub + ' ' + p.cat + ' ' + p.variants.map((v) => v.label + ' ' + v.sku).join(' '));
+  return words.every((w) => hay.includes(w));
+}
+function setupSearch() {
+  const q = $('#q'); const box = $('#sugg'); let act = -1;
+  const show = () => {
+    const v = q.value.trim(); act = -1;
+    if (v.length < 2) { box.classList.remove('open'); return; }
+    const res = CATALOG.map((p) => prod(p.id)).filter((p) => matches(p, v)).slice(0, 6);
+    box.innerHTML = res.length ? res.map((p) => `<button data-id="${p.id}"><img src="${esc(p.img)}" alt=""><span><span class="small">${esc(p.name)}</span><br><span class="mono">${esc(p.sku)}</span> · <span class="small">${usd(p.variants[0].usd)} + IVA</span></span></button>`).join('') + `<button data-all="1"><span class="small">Ver todos los resultados para “${esc(v)}”</span></button>`
+      : `<div class="empty small">Sin resultados. <a href="#" onclick="A.volume(null);return false">Consultanos por este producto</a></div>`;
+    box.classList.add('open');
+  };
+  q.addEventListener('input', show);
+  q.addEventListener('focus', show);
+  q.addEventListener('keydown', (e) => {
+    const items = [...box.querySelectorAll('button')];
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((b, i) => b.classList.toggle('act', i === act)); }
+    if (e.key === 'Enter') { e.preventDefault(); if (act >= 0 && items[act]) items[act].click(); else A.search(q.value); }
+    if (e.key === 'Escape') box.classList.remove('open');
+  });
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    box.classList.remove('open');
+    if (b.dataset.all) A.search(q.value); else A.goProduct(b.dataset.id);
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.search')) box.classList.remove('open'); });
+}
+
+/* ---------- catálogo ---------- */
+function availPill(p) { return `<span class="avail ${p.stock}" title="${STOCK[p.stock]}">${STOCK[p.stock]}</span>`; }
+function cardPrice(p, v) {
+  return `${p.offer ? `<s class="antes num">${usd(r2(v.usd / 0.85))}</s>` : ''}<b class="num">${usd(v.usd)}</b> <span class="small muted">+ IVA ${String(p.iva).replace('.', ',')}%</span>
+  <span class="vol num">por volumen ${usd(volPrice(v.usd))}</span><span class="ars num">final ${usd(r2(v.usd * (1 + p.iva / 100)))} con IVA · ≈ ${ars(v.usd * (1 + p.iva / 100) * S.cfg.rate)}</span>`;
+}
+function card(p) {
+  const v = p.variants[0];
+  const sel = p.variants.length > 1
+    ? `<select id="v-${p.id}" onchange="A.varChange('${p.id}')" aria-label="Presentación">${p.variants.map((x) => `<option value="${x.id}">${esc(x.label)} · ${usd(x.usd)}</option>`).join('')}</select>`
+    : `<div class="small muted">Presentación: <b>${esc(v.label)}</b></div>`;
+  const tags = [p.new ? '<span class="tag">Nuevo</span>' : '', p.offer ? '<span class="tag off">Oferta</span>' : '', p.controlled ? '<span class="tag ctl">Requiere habilitación</span>' : ''].join('');
+  const action = p.stock === 'out'
+    ? `<button class="btn block" onclick="A.volume('${p.id}')">Consultar reposición</button>`
+    : `<div class="stepper"><button onclick="A.step('q-${p.id}',-1)" aria-label="Menos">−</button><input id="q-${p.id}" type="number" min="1" value="1" aria-label="Cantidad"><button onclick="A.step('q-${p.id}',1)" aria-label="Más">+</button></div><button class="btn green block addb ${inCart(p.id) ? 'inc' : ''}" onclick="A.add('${p.id}')">${inCart(p.id) ? `✓ En tu pedido (${inCart(p.id)})` : 'Agregar'}</button>`;
+  return `<article class="card ${F.hl === p.id ? 'hl' : ''}" id="card-${p.id}">
+    <div class="im" onclick="A.ficha('${p.id}')"><div class="tags">${tags}</div><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.onerror=null;this.classList.add('noimg');this.src='data:image/png;base64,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'"></div>
+    <div class="bd"><div class="meta"><span class="mono">${esc(p.sku)}</span>${availPill(p)}</div><h3>${esc(p.name)}</h3>
+      <div class="lead">Entrega ${esc(p.lead)} · <button class="linkbtn" onclick="A.ficha('${p.id}')">Ver ficha</button></div>
+      ${sel}<div class="price" id="pr-${p.id}">${cardPrice(p, v)}</div>
+      <div class="qtyrow">${action}</div>
+      ${p.stock !== 'out' ? `<button class="linkbtn" onclick="A.volume('${p.id}')">Pedir precio por volumen</button>` : ''}
+    </div></article>`;
+}
+function viewCatalog() {
+  let list = CATALOG.map((p) => prod(p.id));
+  let title = 'Todos los productos';
+  if (F.q) { list = list.filter((p) => matches(p, F.q)); title = `Resultados para “${esc(F.q)}”`; }
+  else if (F.special === 'new') { list = list.filter((p) => p.new); title = 'Novedades'; }
+  else if (F.special === 'offer') { list = list.filter((p) => p.offer); title = 'Ofertas'; }
+  else if (F.cat) { list = list.filter((p) => p.cat === F.cat); title = cap(F.cat); if (F.sub) list = list.filter((p) => p.sub === F.sub); }
+  const subs = F.cat && !F.q ? [...new Set(CATALOG.filter((p) => p.cat === F.cat).map((p) => p.sub).filter(Boolean))] : [];
+  const showBand = !F.q && !F.cat && !F.special;
+  const im = (id) => esc((CATALOG.find((p) => String(p.id) === String(id)) || CATALOG[0]).img);
+  const catImg = { 'MATERIAL DE VIDRIO': 2186, 'MATERIAL PLÁSTICO': 190, 'QUÍMICA': 158, 'MEDIOS DE CULTIVO': 142 };
+  return `${showBand ? `<section class="hero2"><div class="hx"><span class="eyebrow"><i></i>Precios del día · Dólar BNA $ ${nf2.format(S.cfg.rate)}</span>
+      <h1>Insumos de laboratorio, <em>cotizados al instante.</em></h1>
+      <p>Elegí productos, descargá el presupuesto en PDF para tu aprobación interna y mandanos el pedido por WhatsApp con un toque. Te confirmamos stock, importe final y envío por ahí.</p>
+      <div class="hchips"><span>Precios a la vista</span><span>Presupuesto PDF al instante</span><span>Factura A o B</span><span>Envío sin cargo desde ${usd(freeMin())} + IVA</span><span>Precio por volumen</span><span>Válido 15 días</span></div>
+      <div class="hbtns"><button class="btn primary lg" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver productos y precios ↓</button><a class="btn light lg" target="_blank" rel="noopener" href="${waLink('Hola, vengo de la web y quiero hacer una consulta.')}">¿Dudas? WhatsApp</a></div>
+      <p class="hsub">¿Revendés o distribuís? <button class="linkbtn" onclick="A.distrib()">Sumate como distribuidor →</button></p>
+      <div class="hstats"><div><b>${CATALOG.length}</b><span>productos con precio</span></div><div><b>${usd(freeMin())}</b><span>envío gratis + IVA</span></div><div><b>A o B</b><span>factura para empresas y organismos</span></div></div></div>
+    <div class="hvis" aria-hidden="true"><div class="tile t1"><img src="${im(2191)}" alt=""></div><div class="tile t2"><img src="${im(190)}" alt=""></div><div class="tile t3"><img src="${im(158)}" alt=""></div>
+      <div class="qcard"><div class="ok"><i>✓</i>Presupuesto listo</div><div class="r"><span>3 productos</span><b>US$ 412,80</b></div><div class="r"><span>IVA incluido</span><span>PDF</span></div></div></div></section>
+    <section class="how"><div><span class="k">1</span><p style="margin:0"><b>Elegí y mirá el precio</b><span>USD + IVA y referencia en pesos</span></p></div><div><span class="k">2</span><p style="margin:0"><b>Descargá el presupuesto</b><span>PDF para tu aprobación interna</span></p></div><div><span class="k">3</span><p style="margin:0"><b>Enviá el pedido por WhatsApp</b><span>Te armamos el mensaje con todos los productos</span></p></div><div><span class="k">4</span><p style="margin:0"><b>Confirmamos y despachamos</b><span>Stock, factura, pago y envío por WhatsApp</span></p></div></section>
+    <section class="cattiles">${MAIN_CATS.map((c) => `<button class="ctile" onclick="A.filter('cat','${c}')"><b>${cap(c)}</b><span>${CATALOG.filter((p) => p.cat === c).length} productos</span><img src="${im(catImg[c])}" alt=""><span class="arr">→</span></button>`).join('')}</section>` : ''}
+    <div class="sechead" id="catalogo"><h2>${title} <span class="muted small">(${list.length})</span></h2>${F.q || F.cat || F.special ? '<button class="btn sm" onclick="A.filter(null)">Ver todo</button>' : ''}</div>
+    ${subs.length ? `<div class="subchips"><button class="chip ${!F.sub ? 'on' : ''}" onclick="A.sub(null)">Todas</button>${subs.map((s) => `<button class="chip ${F.sub === s ? 'on' : ''}" onclick="A.sub('${esc(s)}')">${esc(s)}</button>`).join('')}</div>` : ''}
+    ${showBand && S.cart.length && !sessionStorage.getItem('recov') ? `<div class="recov"><span><b>Recuperamos tu presupuesto:</b> ${S.cart.length} producto${S.cart.length > 1 ? 's' : ''} que dejaste cargado${S.cart.length > 1 ? 's' : ''}.</span><span><button class="btn sm primary" onclick="A.openCart()">Ver presupuesto</button> <button class="btn sm" onclick="A.restart()">Empezar de cero</button></span></div>` : ''}
+    ${list.length ? `<div class="grid">${list.map(card).join('')}</div>${showBand ? homeExtra() : ''}` : `<div class="empty panel"><b style="color:var(--text);font-size:1.05rem">No encontramos ese producto.</b><p>Probá con otra palabra, pedilo por WhatsApp o dejanos la consulta por escrito: te lo cotizamos igual.</p><div class="hbtns" style="justify-content:center"><a class="btn green" target="_blank" rel="noopener" href="${waLink('Hola, busco ' + (F.q || 'un producto') + ' y no lo encontré en la web.')}">Pedilo por WhatsApp</a><button class="btn" onclick="A.volume(null)">Dejar la consulta por escrito</button></div></div>`}`;
+}
+
+/* ---------- carrito ---------- */
+function shipBar(net) {
+  const min = freeMin(); const pct = Math.min(100, net / min * 100);
+  return net >= min ? `<div class="ship done"><b>Tenés envío gratis.</b> Superaste ${usd(min)} + IVA.<div class="bar"><i style="width:100%"></i></div></div>`
+    : `<div class="ship">Te faltan <b>${usd(min - net)}</b> + IVA para el envío gratis. También podés enviar el pedido abonando el flete.<div class="bar"><i style="width:${pct}%"></i></div></div>`;
+}
+function totRows(t, rate, opts = {}) {
+  const ivaRows = Object.keys(t.ivaBy).sort((a, b) => b - a).map((k) => `<span>IVA ${String(k).replace('.', ',')}% <span class="muted small">s/ ${usd(t.netBy[k])}</span></span><span class="num right">${usd(t.ivaBy[k])}</span>`).join('');
+  return `<div class="tot"><span>Subtotal sin IVA</span><span class="num right">${usd(t.net)}</span>${ivaRows}<span class="big">Total</span><span class="big num right">${usd(t.total)}</span><span class="muted">Equivalente estimado</span><span class="muted num right">${ars(t.total * rate)}</span>${opts.ship || ''}</div>`;
+}
+const ARS_NOTE = 'El importe en pesos es una referencia al dólar Banco Nación vendedor del día. El importe definitivo se confirma al revisar el pedido y se fija en la factura.';
+function renderDrawer() {
+  const lines = cartLines(); const t = totals(lines);
+  const hasCtl = lines.some((l) => l.controlled); const hasConf = lines.some((l) => l.stock === 'confirm');
+  $('#drawer').innerHTML = `<div class="dh"><h2>Tu pedido</h2><button class="btn ghost" onclick="A.closeCart()" aria-label="Cerrar">✕</button></div>
+  <div class="db">${lines.length ? shipBar(t.net) + volBar(lines) + lines.map((l, i) => `<div class="line"><img src="${esc(l.img)}" alt=""><div><div class="nm">${esc(l.name)}</div><div class="small muted">${esc(l.label)} · <span class="mono">${esc(l.sku)}</span></div>
+    <div class="small">${l.vol ? `<s class="muted">${usd(l.list)}</s> ` : ''}${usd(l.usd)} + IVA ${String(l.iva).replace('.', ',')}% ${l.controlled ? '<span class="tag ctl">Habilitación</span>' : ''} ${l.stock === 'confirm' ? '<span class="avail confirm">A confirmar</span>' : ''}</div>
+    <div class="ctrls"><div class="stepper"><button onclick="A.cartQty(${i},-1)">−</button><input type="number" min="1" value="${l.qty}" onchange="A.cartSet(${i},this.value)"><button onclick="A.cartQty(${i},1)">+</button></div><button class="linkbtn" onclick="A.cartDel(${i})">Quitar</button></div></div>
+    <div class="right num"><b>${usd(l.usd * l.qty)}</b><div class="small muted">+ IVA</div></div></div>`).join('')
+    + `<label class="f" style="margin-top:12px">Notas para el pedido<textarea rows="2" placeholder="Ej.: entregar en laboratorio central, número de licitación, marca preferida…" oninput="A.cartNote(this.value)">${esc(S.cartNote)}</textarea></label>`
+    : `<div class="empty">Todavía no agregaste productos.<br>Elegí la línea o buscá, poné la cantidad y tocá Agregar: el total se calcula acá.<br><br><button class="btn primary" onclick="A.closeCart()">Ver catálogo</button></div>${benefits()}`}</div>
+  ${lines.length ? `<div class="df">${hasCtl ? '<div class="warn">Incluye productos controlados: por WhatsApp te pedimos la habilitación (SEDRONAR/RENPRE). El resto del pedido puede avanzar mientras tanto.</div>' : ''}${hasConf ? '<div class="alert">Hay productos con disponibilidad <b>a confirmar</b>: te avisamos el plazo al revisar el pedido.</div>' : ''}
+    ${totRows(t, S.cfg.rate)}<div class="note">${ARS_NOTE}</div>
+    <button class="btn block" onclick="A.budget()">Descargar presupuesto (PDF)</button><button class="btn wa block" onclick="A.checkout()">${WA_ICO} Enviar pedido por WhatsApp</button><a class="small" style="text-align:center" target="_blank" rel="noopener" href="${waLink(waCartText())}">¿Dudas o no encontrás algo? Escribinos por WhatsApp</a></div>` : ''}`;
+}
+
+/* ---------- documentos ---------- */
+function docHTML(d) {
+  const t = totals(d.lines, d.useOk);
+  const rows = d.lines.filter((l) => !d.useOk || l.qtyOk > 0).map((l) => { const q = d.useOk ? l.qtyOk : l.qty; const n = l.usd * q; return `<tr><td>${esc(l.sku)}</td><td>${esc(l.name)}${l.controlled ? ' *' : ''}</td><td>${esc(l.label)}</td><td class="r">${q}</td><td class="r">${nf2.format(l.usd)}</td><td class="r">${String(l.iva).replace('.', ',')}%</td><td class="r">${nf2.format(n * l.iva / 100)}</td><td class="r">${nf2.format(n * (1 + l.iva / 100))}</td></tr>`; }).join('');
+  const b = d.buyer;
+  const ivaRows = Object.keys(t.ivaBy).sort((a, b2) => b2 - a).map((k) => `<tr><td>IVA ${String(k).replace('.', ',')}%</td><td class="r">US$ ${nf2.format(t.ivaBy[k])}</td></tr>`).join('');
+  return `<div class="dhd"><div><img class="doclogo" src="data:image/png;base64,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" alt="Distrilab"><div style="margin-top:6px">Insumos y reactivos para laboratorio<br>Río Cuarto, Córdoba · infodistrilabinsumos@gmail.com · +54 9 358 486-7666</div></div>
+    <div style="text-align:right"><h1>${esc(d.type)}</h1><div><b>N.º ${esc(d.number)}</b></div><div>Fecha: ${fdate(d.date, false)}</div>${d.validity ? `<div>Válido hasta: ${fdate(d.validity, false)}</div>` : ''}</div></div>
+    ${b && b.name ? `<div><b>Solicitante:</b> ${esc(b.name)} · ${esc(b.email)} · ${esc(b.phone)}<br>${b.type === 'publico' ? `<b>Institución:</b> ${esc(b.org)} ${b.expediente ? '· ' + esc(b.expediente) : ''}<br>` : ''}<b>Facturar a:</b> ${esc(b.billOther ? b.billName : b.company)} · CUIT ${esc(b.billOther ? b.billCuit : b.cuit)} · ${esc(b.ivaCond)}</div>` : '<div class="muted">Presupuesto sin datos del comprador (generado desde el carrito).</div>'}
+    <table><thead><tr><th>Código</th><th>Producto</th><th>Presentación</th><th class="r">Cant.</th><th class="r">Unit. US$ s/IVA</th><th class="r">Alíc.</th><th class="r">IVA US$</th><th class="r">Total US$</th></tr></thead><tbody>${rows}</tbody></table>
+    <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><div style="max-width:420px">
+      <div><b>Tipo de cambio de referencia:</b> $ ${nf2.format(d.rate.value)} por US$ · ${esc(d.rate.source)} · ${fdate(d.rate.date)}</div>
+      ${d.ship ? `<div><b>Entrega:</b> ${esc(d.ship.label)} · ${d.ship.status === 'Bonificado' ? 'Bonificado' : d.ship.costArs != null ? ars(d.ship.costArs) + ' (en pesos, aparte de la mercadería)' : 'Costo a confirmar'}</div>` : ''}
+      ${d.lines.some((l) => l.controlled) ? '<div>* Producto controlado: requiere habilitación vigente (SEDRONAR/RENPRE) antes de facturar.</div>' : ''}
+      <div style="margin-top:6px;color:#555">${ARS_NOTE} Precios sujetos a disponibilidad. Condiciones de pago: transferencia o Mercado Pago contra factura.</div></div>
+      <table style="width:280px"><tr><td>Subtotal sin IVA</td><td class="r">US$ ${nf2.format(t.net)}</td></tr>${ivaRows}<tr><td><b>Total</b></td><td class="r"><b>US$ ${nf2.format(t.total)}</b></td></tr><tr><td>Equivalente estimado</td><td class="r">${ars(t.total * d.rate.value)}</td></tr></table></div>`;
+}
+function openModal(title, html, printable = true) {
+  $('#mTitle').textContent = title; $('#doc').innerHTML = html; $('#doc').className = printable ? 'doc' : '';
+  $('#mPrint').classList.toggle('hidden', !printable); $('#modal').classList.add('open');
+}
+
+/* ---------- checkout ---------- */
+function field(id, label, val, opts = {}) {
+  return `<label class="f ${opts.full ? 'full' : ''}">${label}${opts.req ? ' *' : ''}<input type="${opts.type || 'text'}" id="${id}" value="${esc(val)}" ${opts.ph ? `placeholder="${esc(opts.ph)}"` : ''}></label>`;
+}
+function viewCheckout() {
+  const lines = cartLines();
+  if (!lines.length) return `<div class="panel empty">Tu carrito está vacío. <a href="#/">Volver al catálogo</a></div>`;
+  const u = me(); const b = mkBuyer(Object.assign({}, u ? u.profile : {}, S.draft || {}));
+  const t = totals(lines); const free = t.net >= freeMin();
+  return `<div class="sechead"><h2>Datos y entrega</h2><a href="#/" class="small">← Seguir comprando</a></div>
+  <div class="two"><div>
+    <section class="panel"><h2><span class="n">1</span>Tus productos</h2><div class="small muted" style="margin:-8px 0 10px">Buscá por nombre o código para sumar más, o ajustá cantidades desde el carrito.</div>
+      <div class="search ckq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ck_q" type="search" placeholder="Ej.: tips 200, placas de Petri, 40010010000" oninput="A.ckSearch(this.value)" autocomplete="off"></div><div id="ck_res" class="ckres"></div>
+      <div class="small" style="margin-top:10px">${lines.length} producto${lines.length > 1 ? 's' : ''} en tu pedido · <button class="linkbtn" onclick="A.openCart()">Editar cantidades</button> · <a href="#/" class="small">← Volver al catálogo</a></div>
+      <label class="f" style="margin-top:14px">¿No lo encontrás? Escribilo acá<textarea id="c_missing" rows="2" placeholder="Ej.: 500 tubos con EDTA, 20 cajas de portaobjetos esmerilados, marca preferida, número de licitación…">${esc(S.draft && S.draft.missing || '')}</textarea></label>
+      <div class="small muted" style="margin-top:4px">Si escribís acá, el equipo de ventas lo revisa y te lo cotiza junto con el pedido.</div></section>
+    <section class="panel"><h2><span class="n">2</span>Cuenta</h2>${u ? `<div>Comprás como <b>${esc(u.profile.name)}</b> (${esc(u.email)}). Usamos tus datos guardados. <button class="linkbtn" onclick="A.logout()">Cambiar de cuenta</button></div>`
+      : `<div class="small" style="margin-bottom:8px">¿Ya compraste? <a href="#/cuenta" onclick="sessionStorage.setItem('next','checkout')">Ingresá</a> y completamos todo con tus datos. Si no, cargalos una vez:</div><label class="chk"><input type="checkbox" id="mkAcc" checked onchange="document.getElementById('pwRow').classList.toggle('hidden',!this.checked)"> Crear mi cuenta para guardar estos datos y seguir mis pedidos</label><div id="pwRow" style="margin-top:8px;max-width:300px">${field('c_pass', 'Contraseña', '', { type: 'password' })}</div>`}</section>
+    <section class="panel"><h2><span class="n">3</span>Quién hace el pedido</h2><div class="fg">${field('c_name', 'Nombre y apellido', b.name, { req: 1 })}${field('c_email', 'Correo', b.email, { req: 1, type: 'email' })}${field('c_phone', 'Teléfono / WhatsApp', b.phone, { req: 1, type: 'tel', ph: '+54 9 358 …' })}</div></section>
+    <section class="panel"><h2><span class="n">4</span>Facturación</h2>
+      <div class="opts" style="grid-template-columns:1fr 1fr;margin-bottom:10px"><label class="opt"><input type="radio" name="c_type" value="empresa" ${b.type !== 'publico' ? 'checked' : ''} onchange="A.ckType()"><span><b>Empresa o particular</b><br><span class="small muted">Laboratorio, clínica, industria</span></span></label><label class="opt"><input type="radio" name="c_type" value="publico" ${b.type === 'publico' ? 'checked' : ''} onchange="A.ckType()"><span><b>Institución u organismo público</b><br><span class="small muted">Hospital, universidad, municipio</span></span></label></div>
+      <div class="fg" id="pubRow">${field('c_org', 'Institución / organismo', b.org, { req: 1 })}${field('c_exp', 'Expediente, orden de compra o licitación', b.expediente, { ph: 'Opcional' })}</div>
+      <div class="fg" style="margin-top:10px">${field('c_company', 'Razón social del solicitante', b.company, { req: 1, ph: 'Como figura en tu constancia de ARCA' })}<label class="f">Tipo de institución *<select id="c_inst">${['Laboratorio', 'Hospital', 'Clínica o sanatorio', 'Municipio u organismo público', 'Obra social', 'Universidad o instituto', 'Industria', 'Particular', 'Otro'].map((x) => `<option ${b.inst === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+        <label class="f"><span id="cuitLbl">CUIT *</span><input type="text" id="c_cuit" value="${esc(b.cuit)}" placeholder="30-12345678-9" oninput="A.cuit(this.value)"><span class="small muted" id="cuitMsg" style="font-weight:500">Para facturarte (A o B, según tu condición frente al IVA).</span></label>
+        <label class="f">Condición frente al IVA *<select id="c_ivacond" onchange="A.ivaCond()">${['Responsable inscripto', 'Monotributista', 'Exento', 'Consumidor final'].map((x) => `<option ${b.ivaCond === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>${field('c_fiscal', 'Domicilio fiscal', b.fiscalAddr, { req: 1 })}
+        <div class="full"><button type="button" class="chip" id="noCuit" onclick="A.noCuit()">No tengo CUIT</button></div><div class="full hidden alert" id="noCuitMsg"><b>Compra como particular:</b> te facturamos B a consumidor final con tu DNI. Cargá el DNI en el campo de arriba.</div>
+        <div class="full"><button type="button" class="linkbtn" onclick="document.getElementById('extraRow').classList.toggle('hidden');this.remove()">+ Agregar email de facturación u orden de compra</button></div>
+        <div class="fg full ${b.billEmail || b.oc ? '' : 'hidden'}" id="extraRow">${field('c_billEmail', 'Email de facturación (opcional)', b.billEmail || '', { type: 'email' })}${field('c_oc', 'Orden de compra (opcional)', b.oc || '')}</div>
+        <label class="chk full"><input type="checkbox" id="c_billOther" ${b.billOther ? 'checked' : ''} onchange="A.ckType()"> La factura sale a nombre de otra entidad (por ejemplo, el ministerio o la fundación que paga)</label></div>
+      <div class="fg" id="billRow" style="margin-top:10px">${field('c_billName', 'Razón social a facturar', b.billName, { req: 1 })}${field('c_billCuit', 'CUIT a facturar', b.billCuit, { req: 1 })}</div></section>
+    <section class="panel"><h2><span class="n">5</span>Entrega</h2>
+      <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="c_same" ${b.sameAddr ? 'checked' : ''} onchange="A.ckType()"> Entregar en el domicilio fiscal</label>
+      <div class="fg" id="shipRow">${field('c_shipAddr', 'Dirección de entrega', b.shipAddr, { req: 1, full: 1 })}${field('c_shipCity', 'Localidad', b.shipCity, { req: 1 })}${field('c_shipProv', 'Provincia', b.shipProv, { req: 1 })}</div>
+      <div class="fg" style="margin-top:10px">${field('c_cp', 'Código postal', b.cp, { req: 1 })}${field('c_hours', 'Horario de recepción', b.hours, { ph: 'Ej.: lunes a viernes de 8 a 14' })}${field('c_recv', '¿Quién recibe?', b.receiver, { ph: 'Nombre y sector' })}<div class="small muted full">El horario y quién recibe son para que el transporte no vuelva sin entregar. Con tu código postal te mostramos costo y plazo de cada opción.</div></div>
+      <div class="opts" style="margin-top:12px">
+        <label class="opt"><input type="radio" name="c_ship" value="andreani" checked onchange="A.ckShip()"><span style="flex:1"><b>Andreani a domicilio</b><br><span class="small muted" id="andMsg">Poné tu código postal para ver el costo y el plazo.</span><br><button class="btn sm" style="margin-top:6px" onclick="A.quoteShip();return false">Cotizar envío</button></span></label>
+        <label class="opt"><input type="radio" name="c_ship" value="sucursal" onchange="A.ckShip()"><span style="flex:1"><b>Retiro en sucursal Andreani</b><br><span class="small muted" id="sucMsg">Poné tu código postal para ver el costo.</span></span></label>
+        <label class="opt ${/^58\d\d$/.test(b.cp || '') ? '' : 'hidden'}" id="flexOpt"><input type="radio" name="c_ship" value="flex" onchange="A.ckShip()"><span style="flex:1"><b>Envío en el día · Río Cuarto</b><br><span class="small muted">Llega en el día hábil si confirmás antes de las 12. Se entrega de lunes a viernes de 14 a 20 h: tiene que haber alguien para recibirlo.</span></span></label>
+        <label class="opt"><input type="radio" name="c_ship" value="transporte" onchange="A.ckShip()"><span style="flex:1"><b>Mi transporte habitual</b><br><input type="text" id="c_transp" placeholder="Ej.: Vía Cargo, Cruz del Sur…" style="margin-top:6px"></span></label>
+        <label class="opt"><input type="radio" name="c_ship" value="retiro" onchange="A.ckShip()"><span><b>Retiro en Río Cuarto</b><br><span class="small muted">Sin cargo · lunes a viernes de 9 a 17 h</span></span></label>
+        <label class="opt"><input type="radio" name="c_ship" value="convenir" onchange="A.ckShip()"><span><b>A convenir</b><br><span class="small muted">Lo coordinamos por WhatsApp al confirmar</span></span></label></div>
+      ${free ? '<div class="alert ok" style="margin-top:10px">Tu pedido tiene <b>envío gratis</b>. Distrilab elige el transporte y te lo confirma.</div>' : `<div class="alert" style="margin-top:10px">✓ Envío sin cargo en pedidos desde ${usd(freeMin())} + IVA. Te lo confirmamos en el presupuesto.</div>`}<input type="text" id="c_web" name="sitio_web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"></section>
+  </div>
+  <aside class="sticky"><section class="panel"><h2>Resumen</h2>${shipBar(t.net)}<div style="margin:10px 0">${lines.map((l) => `<div class="small" style="display:flex;justify-content:space-between;gap:8px;padding:3px 0"><span>${l.qty} × ${esc(l.name)} <span class="muted">(${esc(l.label)})</span></span><span class="num">${usd(l.usd * l.qty)}</span></div>`).join('')}</div>
+    ${totRows(t, S.cfg.rate, { ship: `<span>Envío</span><span class="right" id="shipSum">${free ? 'Bonificado' : 'A cotizar'}</span>` })}
+    <div class="note" style="margin:10px 0">${ARS_NOTE} El flete se cobra en pesos, separado de la mercadería.</div>
+    <div id="ckErr"></div><button class="btn primary block" id="sendBtn" onclick="A.send()">Enviar pedido</button>
+    <div class="small muted" style="margin-top:8px">No se cobra nada ahora: revisamos el pedido y te enviamos la factura con el link de pago o los datos para transferir.</div>
+    <button class="btn block" style="margin-top:8px" onclick="A.budget(true)">Descargar presupuesto con mis datos</button>
+    <div class="small muted" style="margin-top:10px">Usamos tus datos solo para responder esta solicitud. No los compartimos.</div></section>
+    <section class="panel"><h2>Qué sigue</h2>${circuit(1)}</section>${whyBox()}</aside></div>`;
+}
+function readBuyer() {
+  const g = (id) => ($('#' + id) ? $('#' + id).value.trim() : '');
+  const type = document.querySelector('input[name=c_type]:checked').value;
+  const recv = g('c_recv');
+  return mkBuyer({ name: g('c_name'), email: g('c_email'), phone: g('c_phone'), type, org: g('c_org'), expediente: g('c_exp'), company: g('c_company'), cuit: g('c_cuit'), ivaCond: g('c_ivacond'), fiscalAddr: g('c_fiscal'),
+    billOther: $('#c_billOther').checked, billName: g('c_billName'), billCuit: g('c_billCuit'), sameAddr: $('#c_same').checked, shipAddr: g('c_shipAddr'), shipCity: g('c_shipCity'), shipProv: g('c_shipProv'), cp: g('c_cp'), receiver: recv, hours: g('c_hours'), inst: g('c_inst'), billEmail: g('c_billEmail'), oc: g('c_oc'), missing: g('c_missing') });
+}
+function readShip(net) {
+  const mode = document.querySelector('input[name=c_ship]:checked').value;
+  const free = net >= freeMin();
+  if (mode === 'retiro') return { mode, label: 'Retiro en Río Cuarto', costArs: 0, status: 'Sin cargo' };
+  if (mode === 'sucursal' || mode === 'flex') { const q = cpQuote($('#c_cp') ? $('#c_cp').value.trim() : ''); const lbl = mode === 'flex' ? 'Envío en el día · Río Cuarto' : 'Retiro en sucursal Andreani'; if (free) return { mode, label: lbl, costArs: 0, status: 'Bonificado' }; if (!q) return { mode, label: lbl, costArs: null, status: 'A confirmar' }; const k = mode === 'flex' ? q.flex : q.suc; return { mode, label: lbl, costArs: k.cost, status: 'Cotizado (estimado)', eta: k.eta }; }
+  if (mode === 'convenir') return { mode, label: 'A convenir', costArs: null, status: 'A confirmar' };
+  if (mode === 'transporte') return { mode, label: 'Transporte habitual: ' + ($('#c_transp').value.trim() || 'a indicar'), costArs: free ? 0 : null, status: free ? 'Bonificado' : 'A confirmar' };
+  if (free) return { mode, label: 'Andreani a domicilio', costArs: 0, status: 'Bonificado' };
+  if (shipQuote && shipQuote.ok) return { mode, label: 'Andreani a domicilio', costArs: shipQuote.cost, status: 'Cotizado (estimado)', eta: shipQuote.eta };
+  return { mode, label: 'Andreani a domicilio', costArs: null, status: 'A confirmar' };
+}
+
+/* ---------- confirmación ---------- */
+function clientStatus(o) {
+  if (o.com === 'Cancelado') return 'Cancelado';
+  if (o.log === 'Despachado') return 'Despachado';
+  if (o.log === 'En preparación') return 'En preparación';
+  if (o.pay === 'Pagado') return 'Pagado';
+  if (o.pay === 'Pendiente de pago') return 'Pendiente de pago';
+  return o.com;
+}
+function stCls(s) { return { 'Recibido': '', 'En revisión': 'a', 'Documentación pendiente': 'p', 'Confirmado': 'g', 'Pendiente de pago': 'a', 'Pagado': 'g', 'En preparación': 'a', 'Despachado': 'g', 'Cancelado': 'r', 'Sin facturar': 'n', 'Sin preparar': 'n', 'OK': 'g', 'A confirmar': 'a', 'Faltante': 'r', 'Requiere habilitación': 'p', 'Habilitación aprobada': 'g', 'Habilitación rechazada': 'r', 'Pendiente': 'a', 'Respondida': 'g', 'En revisión ': 'a', 'Aprobada': 'g' }[s] || ''; }
+const st = (s) => `<span class="st ${stCls(s)}">${esc(s)}</span>`;
+function stepsBar(o) {
+  const cs = clientStatus(o); const idx = CLIENT_STEPS.indexOf(cs === 'Documentación pendiente' ? 'En revisión' : cs);
+  return `<div class="steps">${CLIENT_STEPS.map((s, i) => `<div class="${i <= idx ? 'on' : ''}">${s === 'En revisión' && cs === 'Documentación pendiente' ? 'Documentación pendiente' : s}</div>`).join('')}</div>`;
+}
+function viewOk(num) {
+  const o = S.orders.find((x) => x.num === num); if (!o) return '<div class="panel">Pedido no encontrado.</div>';
+  const t = totals(o.lines); const msgs = S.notif.filter((n) => n.order === num);
+  return `<div class="two"><div><section class="panel"><div style="font-size:2rem">✓</div><h2 style="font-size:1.4rem">Recibimos tu pedido ${esc(num)}</h2>
+    <p>Te enviamos la confirmación por correo y WhatsApp. Ahora el equipo de Distrilab revisa stock${o.lines.some((l) => l.controlled) ? ', la habilitación de los productos controlados' : ''} y el envío, y te confirma el importe final con la factura.</p>${stepsBar(o)}
+    ${o.lines.some((l) => l.controlled) ? '<div class="warn" style="margin-top:12px">Tu pedido incluye productos controlados. Subí la constancia de inscripción (SEDRONAR/RENPRE) desde <a href="#/cuenta/docs">Mi cuenta → Documentación</a> para agilizar la revisión.</div>' : ''}
+    <div class="alert ${o.accepted ? 'ok' : ''}" style="margin-top:14px">${o.accepted ? `<b>Aceptaste el presupuesto</b> el ${fdate(o.accepted)}. Te mandamos la factura apenas confirmemos stock.` : `<b>Ahora:</b> abrí el presupuesto y tocá «Aceptar». Al aceptarlo te mandamos la factura. Pagás por transferencia o Mercado Pago y, con el pago acreditado, despachamos. Es válido por 15 días.`}</div>
+    <div class="small muted" style="margin-top:8px">Te lo mandamos a <b>${esc(o.buyer.email)}</b>. Si no lo ves, revisá el correo no deseado.</div>
+    ${o.lines.some((l) => l.stock === 'confirm') ? '<div class="small" style="margin-top:6px">Algunos productos son <b>a pedido</b>: te confirmamos el plazo al revisar el pedido.</div>' : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${o.accepted ? '' : `<button class="btn green" onclick="A.viewAccept('${num}')">Ver y aceptar mi presupuesto</button>`}<button class="btn primary" onclick="A.orderDoc('${num}')">Descargar comprobante</button><a class="btn" href="#/cuenta">Ver mis pedidos</a><a class="btn" href="#/">Seguir comprando</a></div></section></div>
+    <aside><section class="panel"><h2>Mensajes enviados</h2>${msgs.map((m) => `<div class="msg ${m.ch === 'WhatsApp' ? 'wa' : ''}"><div class="h"><b>${m.ch} → ${esc(m.to)}</b><span>${fdate(m.date)}</span></div>${esc(m.text)}</div>`).join('')}
+    <div class="small muted" style="margin-top:10px">¿Dudas? Escribinos por <a target="_blank" rel="noopener" href="${waLink('Hola, consulto por mi pedido ' + num)}">WhatsApp</a> o a infodistrilabinsumos@gmail.com</div><div class="tot" style="margin-top:10px"><span>Total del pedido</span><span class="num right"><b>${usd(t.total)}</b></span><span class="muted">Equivalente estimado</span><span class="muted right">${ars(t.total * o.rate.value)}</span></div></section></aside></div>`;
+}
+
+/* ---------- mi cuenta ---------- */
+function viewAccount(tab) {
+  const u = me();
+  if (!u) return `<div style="max-width:440px;margin:20px auto"><section class="panel"><h2>Ingresá a tu cuenta</h2><div class="fg" style="grid-template-columns:1fr">${field('l_email', 'Correo', DEMO_EMAIL, { type: 'email' })}${field('l_pass', 'Contraseña', 'demo', { type: 'password' })}</div>
+    <div class="note" style="margin:10px 0">Demo: cuenta de un hospital público ya cargada (${DEMO_EMAIL} / demo).</div><div id="lErr"></div>
+    <button class="btn primary block" onclick="A.login()">Ingresar</button><div style="display:flex;justify-content:space-between;margin-top:10px" class="small"><button class="linkbtn" onclick="A.forgot()">Olvidé mi contraseña</button><a href="#/checkout">Comprar sin cuenta</a></div></section></div>`;
+  tab = tab || 'pedidos';
+  const mine = S.orders.filter((o) => o.buyer.email === u.email);
+  const tabs = `<div class="tabs"><a href="#/cuenta/pedidos" class="${tab === 'pedidos' ? 'on' : ''}">Mis pedidos (${mine.length})</a><a href="#/cuenta/datos" class="${tab === 'datos' ? 'on' : ''}">Mis datos</a><a href="#/cuenta/docs" class="${tab === 'docs' ? 'on' : ''}">Documentación</a></div>`;
+  let body = '';
+  if (tab === 'pedidos') {
+    body = mine.length ? mine.map((o) => { const cs = clientStatus(o); const t = totals(o.lines, !!o.confirmed, o.confirmed ? (l) => BILLABLE.includes(l.status) : null);
+      return `<section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>${o.num}</b> · <span class="muted small">${fdate(o.date)}</span><br><span class="small">${o.lines.length} productos · ${esc(o.ship.label)}</span></div><div class="right">${st(cs)}<div class="num"><b>${usd(t.total)}</b> <span class="small muted">${o.confirmed ? 'confirmado' : 'estimado'}</span></div></div></div>${stepsBar(o)}
+      <details style="margin-top:8px"><summary class="small" style="cursor:pointer">Ver detalle</summary>
+      <table class="t" style="margin-top:8px"><thead><tr><th>Producto</th><th class="right">Pedido</th><th class="right">Confirmado</th><th>Estado</th></tr></thead><tbody>${o.lines.map((l) => `<tr><td>${esc(l.name)}<div class="small muted">${esc(l.label)} · ${esc(l.sku)}</div></td><td class="right">${l.qty}</td><td class="right">${o.confirmed ? l.qtyOk : '–'}</td><td>${st(l.status)}</td></tr>`).join('')}</tbody></table>
+      ${o.history.filter((h) => h.visible).map((h) => `<div class="msg"><div class="h"><b>${esc(h.who)}</b><span>${fdate(h.date)}</span></div>${esc(h.text)}</div>`).join('')}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" onclick="A.orderDoc('${o.num}')">Comprobante del pedido</button>${o.invoice ? `<button class="btn sm" onclick="A.invoiceDoc('${o.num}')">Factura ${esc(o.invoice.number)}</button>` : ''}${o.invoice && o.invoice.link && o.pay !== 'Pagado' ? `<a class="btn sm primary" href="#" onclick="A.toastMp();return false">Pagar con Mercado Pago</a>` : ''}${o.tracking ? `<span class="small muted">Seguimiento: ${esc(o.tracking)}</span>` : ''}<button class="btn sm" onclick="A.reorder('${o.num}')">Repetir pedido</button></div></details></section>`; }).join('')
+      : '<div class="panel empty">Todavía no hiciste pedidos.</div>';
+  } else if (tab === 'datos') {
+    const b = u.profile;
+    body = `<section class="panel"><h2>Datos guardados</h2><p class="small muted">Se completan solos en tu próximo pedido. Podés cambiarlos al hacer el pedido.</p><table class="t"><tbody>
+      ${[['Solicitante', `${b.name} · ${b.email} · ${b.phone}`], ['Tipo', b.type === 'publico' ? 'Institución / organismo público: ' + b.org : 'Empresa o particular'], ['Razón social / CUIT', `${b.company} · ${b.cuit} · ${b.ivaCond}`], ['Factura a nombre de', b.billOther ? `${b.billName} · ${b.billCuit}` : 'El mismo solicitante'], ['Domicilio fiscal', b.fiscalAddr], ['Domicilio de entrega', b.sameAddr ? 'Igual al fiscal' : `${b.shipAddr}, ${b.shipCity}, ${b.shipProv} (CP ${b.cp})`], ['Recibe', b.receiver]].map(([k, v]) => `<tr><td class="muted" style="width:200px">${k}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table>
+      <button class="btn sm" style="margin-top:12px" onclick="A.logout()">Cerrar sesión</button></section>`;
+  } else {
+    const docs = S.docs.filter((d) => d.email === u.email);
+    body = `<section class="panel"><h2>Documentación</h2><p class="small muted">Para productos controlados (SEDRONAR/RENPRE) y alta como proveedor. El equipo la revisa y queda registrado quién la aprobó.</p>
+      <table class="t"><thead><tr><th>Documento</th><th>Archivo</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>${docs.map((d) => `<tr><td>${esc(d.type)}</td><td>${esc(d.name)}</td><td>${fdate(d.date, false)}</td><td>${st(d.status)}${d.by ? `<div class="small muted">por ${esc(d.by)}</div>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Sin documentos</td></tr>'}</tbody></table>
+      <div class="fg" style="margin-top:12px"><label class="f">Tipo de documento<select id="d_type"><option>Inscripción SEDRONAR / RENPRE</option><option>Constancia de CUIT</option><option>Alta de proveedor</option><option>Otro</option></select></label><label class="f">Archivo (PDF o imagen)<input type="file" id="d_file" accept=".pdf,image/*"></label></div>
+      <button class="btn primary" style="margin-top:10px" onclick="A.uploadDoc()">Subir documento</button></section>`;
+  }
+  return `<div class="sechead"><h2>Hola, ${esc(u.profile.name.split(' ')[0])}</h2><span class="small muted">${esc(u.profile.type === 'publico' ? u.profile.org : u.profile.company)}</span></div>${tabs}${body}`;
+}
+
+/* ---------- panel del equipo ---------- */
+function viewAdmin(tab, arg) {
+  tab = tab || 'pedidos';
+  const tabs = `<div class="tabs"><a href="#/admin/pedidos" class="${tab === 'pedidos' || tab === 'pedido' ? 'on' : ''}">Pedidos por WhatsApp</a><a href="#/admin/cotizaciones" class="${tab === 'cotizaciones' ? 'on' : ''}">Cotizaciones por volumen (${S.quotes.filter((q) => q.status === 'Pendiente').length})</a><a href="#/admin/productos" class="${tab === 'productos' ? 'on' : ''}">Productos y stock</a><a href="#/admin/config" class="${tab === 'config' ? 'on' : ''}">Dólar y envíos</a></div>`;
+  let body = '';
+  if (tab === 'pedidos') { body = adminWa(); } else if (tab === 'pedidos-web') {
+    const k = (f) => S.orders.filter(f).length;
+    const fil = sessionStorage.getItem('afil') || 'Todos';
+    const list = S.orders.filter((o) => fil === 'Todos' || o.com === fil || o.pay === fil || o.log === fil);
+    body = `<div class="kpis"><div class="kpi"><b>${k((o) => ['Recibido', 'En revisión'].includes(o.com))}</b><span>Para revisar</span></div><div class="kpi"><b>${k((o) => o.com === 'Documentación pendiente')}</b><span>Esperan documentación</span></div><div class="kpi"><b>${k((o) => o.pay === 'Pendiente de pago')}</b><span>Pendientes de pago</span></div><div class="kpi"><b>${k((o) => o.pay === 'Pagado' && o.log !== 'Despachado')}</b><span>Para despachar</span></div></div>
+      <div class="subchips">${['Todos', 'Recibido', 'En revisión', 'Documentación pendiente', 'Confirmado', 'Pendiente de pago', 'Pagado', 'Despachado', 'Cancelado'].map((s) => `<button class="chip ${fil === s ? 'on' : ''}" onclick="sessionStorage.setItem('afil','${s}');A.render()">${s}</button>`).join('')}</div>
+      <section class="panel" style="overflow-x:auto"><table class="t"><thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th class="right">Total US$</th><th>Comercial</th><th>Pago</th><th>Logística</th></tr></thead><tbody>
+      ${list.map((o) => `<tr class="click" onclick="location.hash='#/admin/pedido/${o.num}'"><td><b>${o.num}</b>${o.lines.some((l) => l.status === 'Requiere habilitación') ? ' <span class="tag ctl">Habilitación</span>' : ''}</td><td>${fdate(o.date)}</td><td>${esc(o.buyer.type === 'publico' ? o.buyer.org : o.buyer.company)}<div class="small muted">${esc(o.buyer.name)}</div></td><td class="right num">${nf2.format(totals(o.lines).total)}</td><td>${st(o.com)}</td><td>${st(o.pay)}</td><td>${st(o.log)}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">Sin pedidos</td></tr>'}</tbody></table></section>`;
+  } else if (tab === 'pedido') body = adminOrder(arg);
+  else if (tab === 'cotizaciones') {
+    body = `<section class="panel" style="overflow-x:auto"><h2>Solicitudes de precio por volumen</h2><table class="t"><thead><tr><th>N.º</th><th>Fecha</th><th>Producto</th><th class="right">Cant.</th><th>Contacto / comentario</th><th>Respuesta</th></tr></thead><tbody>
+    ${S.quotes.map((q, i) => { const p = q.pid ? prod(q.pid) : null; const v = p ? p.variants.find((x) => x.id === q.vid) : null;
+      return `<tr><td><b>${q.num}</b></td><td>${fdate(q.date)}</td><td>${p ? esc(p.name) + `<div class="small muted">${esc(v ? v.label : '')} · lista ${usd(v ? v.usd : 0)}</div>` : '<i>Producto no listado</i>'}</td><td class="right">${q.qty || '–'}</td><td>${esc(q.contact)}<div class="small muted">${esc(q.note)}</div></td>
+      <td>${q.status === 'Respondida' ? `${st('Respondida')}<div class="small">${esc(q.reply)}</div>` : `<div style="display:flex;gap:6px"><input type="text" id="qr-${i}" placeholder="US$ unit. + condiciones" style="min-width:170px"><button class="btn sm primary" onclick="A.replyQuote(${i})">Responder</button></div>`}</td></tr>`; }).join('')}</tbody></table></section>`;
+  } else if (tab === 'docs') {
+    body = `<section class="panel" style="overflow-x:auto"><h2>Documentación de clientes</h2><table class="t"><thead><tr><th>Cliente</th><th>Documento</th><th>Archivo</th><th>Fecha</th><th>Estado</th><th></th></tr></thead><tbody>${S.docs.map((d, i) => `<tr><td>${esc(d.email)}</td><td>${esc(d.type)}</td><td>${esc(d.name)}</td><td>${fdate(d.date, false)}</td><td>${st(d.status)}${d.by ? `<div class="small muted">por ${esc(d.by)}</div>` : ''}</td><td>${d.status === 'En revisión' ? `<button class="btn sm green" onclick="A.docSet(${i},'Aprobada')">Aprobar</button> <button class="btn sm" onclick="A.docSet(${i},'Rechazada')">Rechazar</button>` : ''}</td></tr>`).join('')}</tbody></table></section>`;
+  } else if (tab === 'productos') {
+    body = `<section class="panel" style="overflow-x:auto"><div class="sechead" style="margin-top:0"><h2 style="margin:0">Productos y stock</h2><button class="btn sm" onclick="A.toast('Importación desde Excel/CSV: a definir con Distrilab')">Importar catálogo (Excel)</button></div><table class="t"><thead><tr><th>Código</th><th>Producto</th><th>Presentaciones (US$ s/IVA)</th><th>IVA</th><th>Disponibilidad</th><th>Plazo</th><th>Controlado</th></tr></thead><tbody>
+    ${CATALOG.map((b0) => { const p = prod(b0.id); return `<tr><td class="mono">${esc(p.sku)}</td><td>${esc(p.name)}<div class="small muted">${esc(cap(p.cat))} · ${esc(p.sub)}</div></td><td class="small">${p.variants.map((v) => `${esc(v.label)}: ${nf2.format(v.usd)}`).join('<br>')}</td>
+      <td><select onchange="A.pset('${p.id}','iva',Number(this.value))">${[21, 10.5, 0].map((x) => `<option value="${x}" ${p.iva === x ? 'selected' : ''}>${String(x).replace('.', ',')}%</option>`).join('')}</select></td>
+      <td><select onchange="A.pset('${p.id}','stock',this.value)">${Object.keys(STOCK).map((x) => `<option value="${x}" ${p.stock === x ? 'selected' : ''}>${STOCK[x]}</option>`).join('')}</select></td>
+      <td><input type="text" value="${esc(p.lead)}" onchange="A.pset('${p.id}','lead',this.value)" style="min-width:120px"></td><td><input type="checkbox" ${p.controlled ? 'checked' : ''} onchange="A.pset('${p.id}','controlled',this.checked)"></td></tr>`; }).join('')}</tbody></table></section>`;
+  } else if (tab === 'config') {
+    const c = S.cfg;
+    body = `<div class="two" style="grid-template-columns:1fr 1fr"><section class="panel"><h2>Dólar de referencia</h2><div style="font-size:1.6rem;font-weight:800" class="num">$ ${nf2.format(c.rate)}</div><div class="small muted">${esc(c.rateSource)} · ${fdate(c.rateDate)} · modo ${esc(c.rateMode)}</div><div id="rateMsg" style="margin-top:10px"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" onclick="A.refreshRate()">Actualizar desde Banco Nación</button><label class="chk small"><input type="checkbox" ${c.simFail ? 'checked' : ''} onchange="S.cfg.simFail=this.checked;save()"> Simular que la fuente falla</label></div>
+      <div class="fg" style="margin-top:14px"><label class="f">Tasa manual autorizada<input type="number" step="0.01" id="manRate" placeholder="Ej. 1480"></label><label class="f">&nbsp;<button class="btn" onclick="A.manualRate()">Aplicar tasa manual</button></label></div>
+      <p class="small muted">Cada presupuesto y pedido guarda la tasa, la fecha y la fuente con que se generó. Cambiar la tasa no modifica lo ya emitido.</p>
+      <table class="t"><thead><tr><th>Fecha</th><th class="right">Tasa</th><th>Fuente</th></tr></thead><tbody>${c.rateLog.slice(0, 6).map((r) => `<tr><td>${fdate(r.date)}</td><td class="right num">${nf2.format(r.value)}</td><td>${esc(r.source)}</td></tr>`).join('')}</tbody></table></section>
+      <section class="panel"><h2>Envío gratis</h2><label class="f">Monto mínimo (US$ sin IVA)<input type="number" id="freeMin" value="${c.freeShipUsd}"></label><button class="btn primary" style="margin-top:10px" onclick="A.setFree()">Guardar</button></section>
+      <section class="panel"><h2>Precio por volumen</h2><div class="fg"><label class="f">Pedido mínimo (US$ sin IVA)<input type="number" id="volMin" value="${volMin()}"></label><label class="f">Descuento en todo el pedido (%)<input type="number" id="volPct" value="${volPct()}"></label></div><button class="btn primary" style="margin-top:10px" onclick="A.setVol()">Guardar</button>
+      <p class="small muted">La barra de progreso del carrito usa este valor. Pedidos por debajo del mínimo se pueden enviar pagando el flete (en pesos, separado de la mercadería).</p>
+      <h2 style="margin-top:18px">Andreani</h2><p class="small muted">En el prototipo la cotización es simulada con código postal y peso estimado. Probá un CP que empiece con 9 para ver cómo sigue el flujo si la cotización falla.</p></section></div>`;
+  } else if (tab === 'mensajes') {
+    body = `<section class="panel" style="overflow-x:auto"><h2>Correos y WhatsApp automáticos</h2><p class="small muted">Cada aviso tiene una clave única por pedido y evento: si el cliente reenvía el formulario o se reintenta, no se duplica.</p><table class="t"><thead><tr><th>Fecha</th><th>Pedido</th><th>Canal</th><th>Destino</th><th>Mensaje</th><th>Estado</th></tr></thead><tbody>${S.notif.map((n) => `<tr><td>${fdate(n.date)}</td><td>${esc(n.order)}</td><td>${esc(n.ch)}</td><td>${esc(n.to)}</td><td class="small">${esc(n.text)}</td><td>${st(n.status === 'Enviado' ? 'OK' : n.status).replace('>OK<', '>Enviado<')}</td></tr>`).join('')}</tbody></table></section>`;
+  }
+  return `<div class="sechead"><h2>Panel del equipo Distrilab</h2><span class="small muted">Vista interna (en producción, con usuario y permisos por función)</span></div>${tabs}${body}`;
+}
+function adminOrder(num) {
+  const o = S.orders.find((x) => x.num === num); if (!o) return '<div class="panel">Pedido no encontrado</div>';
+  const b = o.buyer; const t0 = totals(o.lines);
+  const tb = totals(o.lines, true, (l) => BILLABLE.includes(l.status)); const tp = totals(o.lines, true, (l) => ['A confirmar', 'Requiere habilitación'].includes(l.status));
+  const sel = (key, opts) => `<select onchange="A.oset('${num}','${key}',this.value)">${opts.map((x) => `<option ${o[key] === x ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
+  const rate = o.confirmed ? o.confirmed.rate : S.cfg.rate;
+  return `<div class="sechead" style="margin-top:0"><h2>${o.num} <span class="small muted">${fdate(o.date)}</span></h2><a href="#/admin/pedidos" class="small">← Todos los pedidos</a></div>
+  <div class="two"><div>
+    <section class="panel"><h2>Productos <span class="small muted">— corregí cantidades, marcá faltantes y habilitaciones</span></h2><div style="overflow-x:auto"><table class="t"><thead><tr><th>Producto</th><th class="right">Pedido</th><th class="right">Confirmar</th><th class="right">Unit. US$</th><th>Estado del artículo</th></tr></thead><tbody>
+    ${o.lines.map((l, i) => `<tr><td>${esc(l.name)}<div class="small muted">${esc(l.label)} · <span class="mono">${esc(l.sku)}</span> · IVA ${String(l.iva).replace('.', ',')}%</div>${l.controlled ? '<span class="tag ctl">Controlado</span>' : ''}</td><td class="right">${l.qty}</td><td class="right"><input type="number" min="0" value="${l.qtyOk}" style="width:70px" onchange="A.lset('${num}',${i},'qtyOk',Number(this.value))"></td><td class="right num">${nf2.format(l.usd)}</td>
+      <td><select onchange="A.lset('${num}',${i},'status',this.value)">${ITEM.map((x) => `<option ${l.status === x ? 'selected' : ''}>${x}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>
+    <div class="fg" style="margin-top:12px"><div><div class="small muted">Pedido original (tasa ${nf2.format(o.rate.value)} del ${fdate(o.rate.date, false)})</div>${totRows(t0, o.rate.value)}</div>
+      <div><div class="small muted">Facturable ahora (artículos OK / habilitados)</div>${totRows(tb, rate)}${tp.total ? `<div class="small" style="margin-top:6px">Pendiente (a confirmar / habilitación): <b>${usd(tp.total)}</b> — queda en el pedido sin facturar.</div>` : ''}</div></div></section>
+    <section class="panel"><h2>Confirmar importe y envío</h2><div class="fg">${field('cf_rate', 'Tasa para facturar ($ por US$)', rate)}${field('cf_ship', 'Costo de envío ($, aparte)', o.confirmed ? o.confirmed.shipArs : (o.ship.costArs ?? ''))}</div>
+      <div class="small muted" style="margin-top:6px">Entrega elegida: ${esc(o.ship.label)} · ${esc(o.ship.status)}${o.ship.costArs ? ' · ' + ars(o.ship.costArs) : ''}</div>
+      <label class="chk small" style="margin-top:8px"><input type="checkbox" id="cf_ask" checked> Pedir al cliente que acepte los cambios antes de facturar</label>
+      <button class="btn primary" style="margin-top:10px" onclick="A.confirmOrder('${num}')">Guardar y avisar al cliente</button>${o.confirmed ? `<div class="small muted" style="margin-top:6px">Última confirmación: ${fdate(o.confirmed.date)} · tasa ${nf2.format(o.confirmed.rate)} · envío ${ars(o.confirmed.shipArs || 0)}. El pedido original no se modifica.</div>` : ''}</section>
+    <section class="panel"><h2>Factura, pago y despacho</h2><div class="fg">${field('iv_num', 'N.º de factura', o.invoice ? o.invoice.number : '', { ph: 'A-0003-0000…' })}<label class="f">Cobro<select id="iv_method"><option ${o.invoice && o.invoice.method === 'Mercado Pago' ? 'selected' : ''}>Mercado Pago</option><option ${o.invoice && o.invoice.method === 'Transferencia' ? 'selected' : ''}>Transferencia</option></select></label></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" onclick="A.invoice('${num}')">Registrar factura y enviar cobro</button><button class="btn green" onclick="A.paid('${num}')" ${o.pay === 'Pagado' ? 'disabled' : ''}>Registrar pago recibido</button></div>
+      <div class="fg" style="margin-top:12px">${field('tr_num', 'Seguimiento / guía', o.tracking, { ph: 'Andreani 3600…' })}<label class="f">&nbsp;<button class="btn" onclick="A.dispatch('${num}')">Marcar despachado</button></label></div></section>
+    <section class="panel"><h2>Mensaje al cliente</h2><textarea id="msgTxt" rows="3" placeholder="Ej.: El Ácido Clorhídrico llega en 7 días. ¿Avanzamos con el resto?"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" onclick="A.sendMsg('${num}','Correo')">Enviar por correo</button><button class="btn green" onclick="A.sendMsg('${num}','WhatsApp')">Enviar por WhatsApp</button></div></section>
+  </div><aside class="sticky">
+    <section class="panel"><h2>Estados</h2><div class="fg" style="grid-template-columns:1fr"><label class="f">Comercial${sel('com', COM)}</label><label class="f">Pago${sel('pay', PAY)}</label><label class="f">Logística${sel('log', LOG)}</label></div><div class="small muted" style="margin-top:8px">El cliente ve: ${st(clientStatus(o))}</div></section>
+    <section class="panel"><h2>Cliente</h2><div class="small">${b.type === 'publico' ? `<span class="st p">Organismo público</span><br><b>${esc(b.org)}</b> ${esc(b.expediente)}<br>` : ''}<b>${esc(b.name)}</b><br>${esc(b.email)} · ${esc(b.phone)}<br><br><b>Factura a:</b> ${esc(b.billOther ? b.billName : b.company)}<br>CUIT ${esc(b.billOther ? b.billCuit : b.cuit)} · ${esc(b.ivaCond)}<br><b>Domicilio fiscal:</b> ${esc(b.fiscalAddr)}<br><b>Entrega:</b> ${b.sameAddr ? 'igual al fiscal' : esc(`${b.shipAddr}, ${b.shipCity}, ${b.shipProv}`)} · CP ${esc(b.cp)}<br>${b.receiver ? 'Recibe: ' + esc(b.receiver) : ''}${o.note ? `<br><br><b>Notas:</b> ${esc(o.note)}` : ''}</div>
+      <button class="btn sm" style="margin-top:10px" onclick="A.orderDoc('${num}')">Ver comprobante</button></section>
+    <section class="panel"><h2>Historial</h2>${o.history.slice().reverse().map((h) => `<div class="msg"><div class="h"><b>${esc(h.who)}</b><span>${fdate(h.date)}</span></div>${esc(h.text)}${h.visible ? '' : ' <span class="small muted">(interno)</span>'}</div>`).join('')}</section></aside></div>`;
+}
+
+/* ---------- router ---------- */
+function route() { return (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean); }
+function render() {
+  const [r, a, b] = route();
+  let html;
+  if (!r) html = viewCatalog();
+  else if (r === 'checkout') html = viewWa();
+  else if (r === 'ok') html = viewOk(a);
+  else if (r === 'enviado') html = viewSent(a);
+  else if (r === 'cuenta') html = viewAccount(a);
+  else if (r === 'admin') html = viewAdmin(a, b);
+  else html = viewCatalog();
+  $('#view').innerHTML = html; if (r === 'checkout') A.waPrev();
+  renderHeader(); renderDrawer();
+  if (r === 'checkout') A.ckType();
+  if (!r && F.hl) { const el = document.getElementById('card-' + F.hl); if (el) el.scrollIntoView({ block: 'center' }); }
+}
+function hist(o, who, text, visible = false) { o.history.push({ date: nowIso(), who, text, visible }); }
+
+/* ---------- acciones ---------- */
+const A = {
+  render,
+  toast,
+  filter(kind, val) { F = { cat: null, sub: null, special: null, q: '', hl: null }; if (kind === 'cat') F.cat = val; else if (kind) F.special = kind; $('#q').value = ''; if (location.hash.length > 2) location.hash = '#/'; else render(); window.scrollTo(0, 0); },
+  sub(s) { F.sub = s; render(); },
+  search(q) { F = { cat: null, sub: null, special: null, q: q.trim(), hl: null }; $('#sugg').classList.remove('open'); if (location.hash.length > 2) location.hash = '#/'; else render(); },
+  goProduct(id) { const p = prod(id); F = { cat: p.cat, sub: null, special: null, q: '', hl: id }; $('#q').value = ''; if (location.hash.length > 2) location.hash = '#/'; else render(); setTimeout(() => { F.hl = null; }, 50); },
+  step(id, d) { const el = document.getElementById(id); el.value = Math.max(1, (parseInt(el.value, 10) || 1) + d); },
+  varChange(pid) { const p = prod(pid); const v = p.variants.find((x) => x.id === $('#v-' + pid).value); $('#pr-' + pid).innerHTML = cardPrice(p, v); },
+  add(pid) {
+    const p = prod(pid); const vsel = document.getElementById('v-' + pid); const vid = vsel ? vsel.value : p.variants[0].id;
+    const qty = Math.max(1, parseInt(document.getElementById('q-' + pid).value, 10) || 1);
+    const ex = S.cart.find((c) => c.pid === pid && c.vid === vid); if (ex) ex.qty += qty; else S.cart.push({ pid, vid, qty });
+    save(); renderHeader(); renderDrawer(); A.markAdded(pid); toast(`Agregado: ${qty} × ${p.name.slice(0, 40)}${p.name.length > 40 ? '…' : ''}`);
+  },
+  openCart() { renderDrawer(); $('#drawer').classList.add('open'); $('#overlay').classList.add('open'); },
+  closeCart() { $('#drawer').classList.remove('open'); $('#overlay').classList.remove('open'); },
+  cartQty(i, d) { S.cart[i].qty = Math.max(1, S.cart[i].qty + d); save(); renderDrawer(); renderHeader(); if (route()[0] === 'checkout') render(); },
+  cartSet(i, v) { S.cart[i].qty = Math.max(1, parseInt(v, 10) || 1); save(); renderDrawer(); renderHeader(); if (route()[0] === 'checkout') render(); },
+  cartDel(i) { S.cart.splice(i, 1); save(); renderDrawer(); renderHeader(); if (route()[0] === 'checkout') render(); },
+  cartNote(v) { S.cartNote = v; save(); },
+  checkout() { A.closeCart(); location.hash = '#/checkout'; },
+  budget(withBuyer) {
+    const lines = cartLines(); if (!lines.length) return;
+    const number = 'P-' + String(++S.seq.budget).padStart(6, '0'); save();
+    const d = new Date(); const val = new Date(); val.setDate(d.getDate() + 15);
+    let buyer = null; if (withBuyer) { try { buyer = readBuyer(); } catch (e) { buyer = null; } } else if (me()) buyer = me().profile;
+    openModal('Presupuesto ' + number, docHTML({ type: 'Presupuesto', number, date: d.toISOString(), validity: val.toISOString(), buyer, lines, rate: { value: S.cfg.rate, date: S.cfg.rateDate, source: S.cfg.rateSource } }));
+  },
+  orderDoc(num) { const o = S.orders.find((x) => x.num === num); openModal('Comprobante ' + num, docHTML({ type: 'Comprobante de pedido', number: num, date: o.date, buyer: o.buyer, lines: o.lines, rate: o.rate, ship: o.ship })); },
+  invoiceDoc(num) { const o = S.orders.find((x) => x.num === num); openModal('Factura ' + o.invoice.number, docHTML({ type: 'Factura ' + o.invoice.number.charAt(0) + ' (simulada)', number: o.invoice.number, date: o.invoice.date, buyer: o.buyer, lines: o.lines.filter((l) => BILLABLE.includes(l.status)), useOk: true, rate: { value: o.confirmed ? o.confirmed.rate : o.rate.value, date: o.invoice.date, source: 'Banco Nación · billete vendedor (al facturar)' }, ship: o.confirmed ? { label: o.ship.label, costArs: o.confirmed.shipArs, status: '' } : o.ship })); },
+  volume(pid) {
+    const p = pid ? prod(pid) : null; const u = me();
+    openModal('Cotización por volumen', `<div class="fg">${p ? `<div class="full"><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}</div></div><label class="f">Presentación<select id="vq_v">${p.variants.map((v) => `<option value="${v.id}">${esc(v.label)} · lista ${usd(v.usd)}</option>`).join('')}</select></label>` : field('vq_prod', 'Producto que buscás', '', { req: 1 })}
+      ${field('vq_qty', 'Cantidad', '', { req: 1, type: 'number' })}${field('vq_contact', 'Correo o WhatsApp', u ? u.email : '', { req: 1 })}<label class="f full">Comentario<textarea id="vq_note" rows="2" placeholder="Frecuencia de compra, marca, plazo, licitación…"></textarea></label></div>
+      <div style="margin-top:12px;display:flex;gap:8px"><button class="btn primary" onclick="A.sendVolume('${pid || ''}')">Enviar solicitud</button><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">Cancelar</button></div>`, false);
+  },
+  sendVolume(pid) {
+    const qty = parseInt($('#vq_qty').value, 10); const contact = $('#vq_contact').value.trim();
+    if (!qty || !contact) { toast('Completá cantidad y contacto'); return; }
+    const num = 'CV-' + String(S.seq.quote++).padStart(4, '0');
+    S.quotes.unshift({ num, date: nowIso(), pid: pid || null, vid: pid ? $('#vq_v').value : null, qty, note: (pid ? '' : 'Producto: ' + $('#vq_prod').value + '. ') + $('#vq_note').value, contact, status: 'Pendiente', reply: null });
+    notify(num + ':recibida', num, contact.includes('@') ? 'Correo' : 'WhatsApp', contact, `Recibimos tu solicitud de cotización ${num}. Te respondemos a la brevedad.`);
+    save(); $('#modal').classList.remove('open'); toast(`Solicitud ${num} enviada. Te respondemos por ${contact.includes('@') ? 'correo' : 'WhatsApp'}.`);
+  },
+  ckType() {
+    if (!$('#pubRow')) return;
+    $('#pubRow').classList.toggle('hidden', document.querySelector('input[name=c_type]:checked').value !== 'publico');
+    $('#billRow').classList.toggle('hidden', !$('#c_billOther').checked);
+    $('#shipRow').classList.toggle('hidden', $('#c_same').checked);
+  },
+  ckShip() { shipQuote = null; A.updShipSum(); },
+  updShipSum() {
+    const lines = cartLines(); const t = totals(lines); const s = readShip(t.net);
+    $('#shipSum').textContent = s.status === 'Bonificado' ? 'Bonificado' : s.costArs != null ? (s.costArs ? ars(s.costArs) : 'Sin cargo') : 'A confirmar';
+  },
+  quoteShip() {
+    document.querySelector('input[name=c_ship][value=andreani]').checked = true;
+    const cp = $('#c_cp').value.trim(); const msg = $('#andMsg');
+    const t = totals(cartLines());
+    if (t.net >= freeMin()) { msg.innerHTML = '<b>Bonificado</b>: tu pedido supera el mínimo de envío gratis.'; shipQuote = { ok: true, cost: 0 }; A.updShipSum(); return; }
+    if (!/^\d{4}$/.test(cp)) { msg.innerHTML = '<span style="color:var(--red)">Ingresá un código postal de 4 dígitos.</span>'; return; }
+    msg.textContent = 'Cotizando con Andreani…';
+    setTimeout(() => {
+      if (cp.startsWith('9')) { shipQuote = { ok: false }; msg.innerHTML = '<span style="color:var(--amber)">No pudimos cotizar con Andreani en este momento. Podés enviar el pedido igual: te confirmamos el flete al revisarlo.</span>'; A.updShipSum(); return; }
+      const kg = cartLines().reduce((a, l) => a + l.qty * (l.name.match(/litro/i) ? 2.8 : 0.6), 0);
+      const zone = cp.startsWith('58') ? 1 : cp.startsWith('5') ? 1.25 : 1.6;
+      const cost = Math.round((9800 + kg * 720) * zone / 10) * 10;
+      shipQuote = { ok: true, cost, eta: zone === 1 ? '1 a 2 días hábiles' : '3 a 5 días hábiles' };
+      msg.innerHTML = `<b>${ars(cost)}</b> con IVA · llega en ${shipQuote.eta} desde que se despacha (≈ ${nf0.format(kg)} kg)`; A.updShipSum();
+    }, 600);
+  },
+  send() {
+    if (submitting) return;
+    const lines = cartLines(); if (!lines.length) return;
+    const b = readBuyer(); const err = [];
+    if (!b.name) err.push('nombre'); if (!/^\S+@\S+\.\S+$/.test(b.email)) err.push('correo válido'); if (!b.phone) err.push('teléfono');
+    if (b.type === 'publico' && !b.org) err.push('institución'); if (!b.company) err.push('razón social'); if (!b.cuit) err.push('CUIT/DNI'); if (!b.fiscalAddr) err.push('domicilio fiscal');
+    if (b.billOther && (!b.billName || !b.billCuit)) err.push('datos de la entidad a facturar'); if (!b.sameAddr && (!b.shipAddr || !b.shipCity)) err.push('dirección de entrega'); if (!b.cp) err.push('código postal');
+    if (err.length) { $('#ckErr').innerHTML = `<div class="alert err" style="margin-bottom:8px">Falta completar: ${err.join(', ')}.</div>`; return; }
+    if (!me() && $('#mkAcc') && $('#mkAcc').checked && !$('#c_pass').value) { $('#ckErr').innerHTML = '<div class="alert err" style="margin-bottom:8px">Elegí una contraseña para tu cuenta o destildá “Crear mi cuenta”.</div>'; return; }
+    if ($('#c_web') && $('#c_web').value) { location.hash = '#/'; return; }
+    submitting = true; const btn = $('#sendBtn'); btn.disabled = true; btn.textContent = 'Enviando…';
+    setTimeout(() => {
+      const dup = S.orders.find((o) => o.token === S.cartToken);
+      if (dup) { submitting = false; location.hash = '#/ok/' + dup.num; return; }
+      const t = totals(lines); const num = 'DL-' + String(S.seq.order++).padStart(6, '0');
+      const o = newOrder(num, nowIso(), b, lines, { token: S.cartToken, note: S.cartNote, rate: { value: S.cfg.rate, date: S.cfg.rateDate, source: S.cfg.rateSource }, ship: readShip(t.net) });
+      if (b.missing) hist(o, 'Cliente', 'Productos que no encontró en la web: ' + b.missing, true);
+      if (lines.some((l) => l.vol)) hist(o, 'Sistema', `Precio por volumen aplicado (−${volPct()}% en todo el pedido).`, true);
+      if (lines.some((l) => l.controlled)) hist(o, 'Sistema', 'Incluye productos controlados: revisar habilitación antes de facturar esos artículos.');
+      S.orders.unshift(o);
+      notify(num + ':recibido:email', num, 'Correo', b.email, `Hola ${b.name.split(' ')[0]}, recibimos tu pedido ${num} por ${usd(t.total)} (estimado). Lo estamos revisando y te confirmamos el importe final.`);
+      notify(num + ':recibido:wa', num, 'WhatsApp', b.phone, `Distrilab: recibimos tu pedido ${num}. Te avisamos por acá cuando esté confirmado.`);
+      notify(num + ':nuevo:equipo', num, 'Correo', 'ventas@distrilab (equipo)', `Nuevo pedido ${num} de ${b.type === 'publico' ? b.org : b.company} para revisar.`);
+      if (me()) me().profile = b;
+      else if ($('#mkAcc') && $('#mkAcc').checked) { S.users = S.users.filter((u) => u.email !== b.email); S.users.push({ email: b.email, pass: $('#c_pass').value, profile: b }); S.user = b.email; }
+      S.cart = []; S.cartNote = ''; S.draft = null; S.cartToken = uid(); shipQuote = null; save(); submitting = false;
+      location.hash = '#/ok/' + num; window.scrollTo(0, 0);
+    }, 500);
+  },
+  login() {
+    const e = $('#l_email').value.trim().toLowerCase(); const p = $('#l_pass').value; const u = S.users.find((x) => x.email === e && x.pass === p);
+    if (!u) { $('#lErr').innerHTML = '<div class="alert err" style="margin-bottom:8px">Correo o contraseña incorrectos.</div>'; return; }
+    S.user = u.email; save(); const next = sessionStorage.getItem('next'); sessionStorage.removeItem('next');
+    location.hash = next === 'checkout' ? '#/checkout' : '#/cuenta/pedidos'; render();
+  },
+  logout() { S.user = null; save(); render(); },
+  forgot() { const e = $('#l_email').value.trim() || 'tu correo'; toast(`Te enviamos un enlace para recuperar el acceso a ${e} (simulado).`); },
+  reorder(num) { const o = S.orders.find((x) => x.num === num); o.lines.forEach((l) => { const ex = S.cart.find((c) => c.pid === l.pid && c.vid === l.vid); if (ex) ex.qty += l.qty; else S.cart.push({ pid: l.pid, vid: l.vid, qty: l.qty }); }); save(); A.openCart(); },
+  toastMp() { toast('Acá se abre el link de pago de Mercado Pago (simulado).'); },
+  uploadDoc() {
+    const f = $('#d_file').files[0]; if (!f) { toast('Elegí un archivo'); return; }
+    S.docs.unshift({ email: S.user, type: $('#d_type').value, name: f.name, status: 'En revisión', date: nowIso() });
+    S.orders.filter((o) => o.buyer.email === S.user && o.com === 'Documentación pendiente').forEach((o) => hist(o, 'Cliente', `Subió documentación: ${$('#d_type').value} (${f.name}).`, true));
+    save(); render(); toast('Documento enviado. El equipo lo revisa.');
+  },
+  docSet(i, s) { S.docs[i].status = s; S.docs[i].by = 'Agustín'; S.docs[i].at = nowIso(); save(); render(); },
+  replyQuote(i) { const v = $('#qr-' + i).value.trim(); if (!v) return; const q = S.quotes[i]; q.status = 'Respondida'; q.reply = v; notify(q.num + ':respuesta', q.num, q.contact.includes('@') ? 'Correo' : 'WhatsApp', q.contact, `Cotización ${q.num}: ${v}`); save(); render(); },
+  pset(id, k, v) { S.prodOv[id] = Object.assign(S.prodOv[id] || {}, { [k]: v }); save(); toast('Producto actualizado'); },
+  refreshRate() {
+    const c = S.cfg;
+    if (c.simFail) { $('#rateMsg').innerHTML = `<div class="alert err">No se pudo obtener la cotización de Banco Nación. Se sigue usando $ ${nf2.format(c.rate)} del ${fdate(c.rateDate)}. Cargá una tasa manual si hace falta. (También se avisa al equipo por correo.)</div>`; return; }
+    c.rate = r2(c.rate + (Math.random() * 8 - 2)); c.rateDate = nowIso(); c.rateMode = 'Automática'; c.rateSource = 'Banco Nación · billete vendedor';
+    c.rateLog.unshift({ date: c.rateDate, value: c.rate, source: 'Banco Nación (automática)' }); save(); render(); toast('Cotización actualizada');
+  },
+  manualRate() { const v = parseFloat($('#manRate').value); if (!v) return; const c = S.cfg; c.rate = v; c.rateDate = nowIso(); c.rateMode = 'Manual'; c.rateSource = 'Tasa manual autorizada (Agustín)'; c.rateLog.unshift({ date: c.rateDate, value: v, source: 'Manual · Agustín' }); save(); render(); toast('Tasa manual aplicada'); },
+  setFree() { const v = parseFloat($('#freeMin').value); if (!v) return; S.cfg.freeShipUsd = v; save(); render(); toast('Mínimo de envío gratis actualizado'); },
+  oset(num, k, v) { const o = S.orders.find((x) => x.num === num); const old = o[k]; o[k] = v; hist(o, 'Agustín', `${{ com: 'Estado comercial', pay: 'Pago', log: 'Logística' }[k]}: ${old} → ${v}`, true); save(); render(); },
+  lset(num, i, k, v) { const o = S.orders.find((x) => x.num === num); const l = o.lines[i]; const old = l[k]; l[k] = v; if (k === 'status' && v === 'Faltante') l.qtyOk = 0;
+    hist(o, 'Agustín', `${l.name.slice(0, 40)}: ${k === 'qtyOk' ? 'cantidad confirmada' : 'estado'} ${old} → ${v}`); if (['Recibido'].includes(o.com)) o.com = 'En revisión'; save(); render(); },
+  confirmOrder(num) {
+    const o = S.orders.find((x) => x.num === num); const rate = parseFloat(String($('#cf_rate').value).replace(',', '.')) || S.cfg.rate; const ship = parseFloat($('#cf_ship').value) || 0;
+    o.confirmed = { rate, shipArs: ship, date: nowIso() }; if (o.com !== 'Cancelado') o.com = 'Confirmado';
+    const tb = totals(o.lines, true, (l) => BILLABLE.includes(l.status)); const pend = o.lines.filter((l) => ['A confirmar', 'Requiere habilitación'].includes(l.status)).length; const miss = o.lines.filter((l) => l.status === 'Faltante').map((l) => l.name.split(',')[0]);
+    const text = `Pedido ${num} confirmado: ${usd(tb.total)} (≈ ${ars(tb.total * rate)}) + envío ${ship ? ars(ship) : 'bonificado/sin cargo'}.${miss.length ? ' Sin stock: ' + miss.join(', ') + '.' : ''}${pend ? ` ${pend} artículo(s) quedan pendientes.` : ''}${$('#cf_ask').checked ? ' Respondé “OK” para emitir la factura.' : ''}`;
+    hist(o, 'Agustín', text, true); notify(num + ':confirmado:' + o.history.length, num, 'WhatsApp', o.buyer.phone, text); save(); render(); toast('Confirmación guardada y enviada');
+  },
+  invoice(num) {
+    const o = S.orders.find((x) => x.num === num); const n = $('#iv_num').value.trim(); if (!n) { toast('Cargá el número de factura'); return; }
+    const method = $('#iv_method').value; if (!o.confirmed) o.confirmed = { rate: S.cfg.rate, shipArs: o.ship.costArs || 0, date: nowIso() };
+    o.invoice = { number: n, method, link: method === 'Mercado Pago' ? 'https://mpago.la/demo-' + n.slice(-4) : null, date: nowIso() }; o.pay = 'Pendiente de pago'; if (o.com !== 'Confirmado') o.com = 'Confirmado';
+    const text = method === 'Mercado Pago' ? `Te enviamos la factura ${n}. Podés pagar con este link de Mercado Pago: ${o.invoice.link}` : `Te enviamos la factura ${n}. Datos para transferir: Distrilab · CBU 0000003100000000000000 · alias DISTRILAB.INSUMOS`;
+    hist(o, 'Agustín', text, true); notify(num + ':factura:' + n, num, 'Correo', o.buyer.email, text); notify(num + ':factura-wa:' + n, num, 'WhatsApp', o.buyer.phone, text); save(); render(); toast('Factura registrada y enviada');
+  },
+  paid(num) { const o = S.orders.find((x) => x.num === num); o.pay = 'Pagado'; if (o.log === 'Sin preparar') o.log = 'En preparación'; hist(o, 'Agustín', 'Pago recibido y registrado. Preparamos tu pedido.', true); notify(num + ':pagado', num, 'WhatsApp', o.buyer.phone, `Recibimos el pago del pedido ${num}. Ya lo estamos preparando.`); save(); render(); },
+  dispatch(num) { const o = S.orders.find((x) => x.num === num); o.tracking = $('#tr_num').value.trim(); o.log = 'Despachado'; hist(o, 'Depósito', 'Pedido despachado.' + (o.tracking ? ' Seguimiento: ' + o.tracking : ''), true); notify(num + ':despachado', num, 'WhatsApp', o.buyer.phone, `Tu pedido ${num} salió.${o.tracking ? ' Seguimiento: ' + o.tracking : ''}`); save(); render(); },
+  sendMsg(num, ch) { const v = $('#msgTxt').value.trim(); if (!v) return; const o = S.orders.find((x) => x.num === num); hist(o, 'Agustín', v, true); notify(num + ':msg:' + uid(), num, ch, ch === 'Correo' ? o.buyer.email : o.buyer.phone, v); save(); render(); toast('Mensaje enviado'); },
+};
+
+/* ---------- secciones y funciones agregadas ---------- */
+function waCartText() {
+  const ls = cartLines(); if (!ls.length) return 'Hola, vengo de la web y quiero hacer una consulta.';
+  return 'Hola, vengo de la web. Quiero consultar por este pedido:\n' + ls.map((l) => `• ${l.qty} × ${l.name} (${l.label}) · ${l.sku}`).join('\n');
+}
+function benefits() {
+  return `<div class="benef"><div><b>Envío sin cargo</b><span>desde ${usd(freeMin())} + IVA</span></div><div><b>Precio por volumen</b><span>−${volPct()}% en todo el pedido desde ${usd(volMin())} + IVA</span></div><div><b>Factura A o B</b><span>empresas, instituciones y organismos</span></div></div>`;
+}
+function volBar(lines) {
+  const net = lines.reduce((a, l) => a + (l.list || l.usd) * l.qty, 0); const min = volMin();
+  if (net >= min) return `<div class="ship done volb"><b>Precio por volumen aplicado:</b> −${volPct()}% en todo el pedido.</div>`;
+  return `<div class="ship volb">Te faltan <b>${usd(min - net)}</b> + IVA para el <b>precio por volumen</b> (−${volPct()}% en todo el pedido).<div class="bar"><i style="width:${Math.min(100, net / min * 100)}%"></i></div></div>`;
+}
+function circuit(done) {
+  const st = [['Elegís productos y ves el precio', ''], ['Descargás el presupuesto', 'PDF para aprobación interna'], ['Enviás el pedido por WhatsApp', 'con la lista ya armada'], ['Te confirmamos stock, factura, pago y envío', 'por WhatsApp']];
+  return `<ol class="circ">${st.map((s, i) => `<li class="${i < done ? 'ok' : i === done ? 'now' : ''}"><i>${i < done ? '✓' : i + 1}</i><span><b>${s[0]}</b>${s[1] ? ` <span class="muted">(${s[1]})</span>` : ''}</span></li>`).join('')}</ol>`;
+}
+function whyBox() {
+  const n = CATALOG.map((p) => prod(p.id)).find((p) => p.new) || prod(CATALOG[0].id);
+  return `<section class="panel why"><h2>¿Por qué Distrilab?</h2><ul><li><b>Stock propio en Río Cuarto</b><span>Despachamos a todas las provincias.</span></li><li><b>Licitaciones y alta de proveedor</b><span>Te mandamos la documentación para darnos de alta.</span></li><li><b>Productos controlados</b><span>Gestionamos SEDRONAR/RENPRE con vos.</span></li></ul>
+    <div class="nov"><img src="${esc(n.img)}" alt=""><div><span class="tag">Novedad</span><b>${esc(n.name)}</b><button class="linkbtn" onclick="A.addFrom('${n.id}','${n.variants[0].id}',1);render()">Sumarlo a mi pedido →</button></div></div>
+    <div class="small muted" style="margin-top:10px">¿Dudas? <a target="_blank" rel="noopener" href="${waLink('Hola, tengo una consulta.')}">WhatsApp +54 9 358 486-7666</a> · lunes a viernes de 8 a 17 h</div></section>`;
+}
+function homeExtra() {
+  const faq = [['¿Cuánto tardan en responder?', 'El presupuesto en PDF lo descargás al instante. Cuando nos mandás el pedido por WhatsApp, te respondemos en el día hábil con stock, importe final y envío.'],
+    ['¿Trabajan con licitaciones?', 'Sí. Participamos en licitaciones de hospitales y organismos públicos y te enviamos la documentación para el alta de proveedor.'],
+    ['¿Facturan A o B?', 'Sí, emitimos factura según tu condición frente al IVA. También podemos facturar a otra entidad (por ejemplo, el ministerio que paga).'],
+    ['¿Por qué los precios están en dólares?', 'Muchos insumos son importados. Mostramos el precio en USD y una referencia en pesos al dólar Banco Nación del día. El importe final queda fijo en la factura.'],
+    ['¿Se compra por la web?', 'No. En la web armás el pedido y lo mandás por WhatsApp. Por ahí te confirmamos todo y te pasamos la factura y los datos de pago (transferencia o Mercado Pago).'],
+    ['¿Qué pasa con los productos controlados?', 'Necesitamos tu inscripción vigente en SEDRONAR/RENPRE. Nos la mandás por WhatsApp; mientras tanto, el resto del pedido avanza.'],
+    ['¿Hacen envíos a todo el país?', `Sí, por Andreani o con tu transporte habitual; el costo te lo confirmamos por WhatsApp. Envío sin cargo desde ${usd(freeMin())} + IVA.`]];
+  return `<section class="pub" id="sector-publico"><div><span class="eyebrow dark">Sector público</span><h2>Compras para hospitales, universidades y organismos</h2><p>Descargá el presupuesto formal para tu circuito administrativo y mandanos el pedido con el número de expediente u orden de compra. Facturamos a la entidad que paga.</p>
+      <div class="hbtns"><button class="btn primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Armar presupuesto</button><button class="btn" onclick="A.volume(null)">Pedir cotización por licitación</button></div></div>
+      <ul><li><b>Presupuesto PDF con número</b><span>Válido 15 días, con IVA discriminado.</span></li><li><b>Factura a otra entidad</b><span>Ministerio, fundación o cooperadora.</span></li><li><b>Alta de proveedor</b><span>Te mandamos la documentación.</span></li><li><b>Expediente y OC</b><span>Van en el pedido y en la factura.</span></li></ul></section>
+    <section class="faq" id="preguntas"><div><span class="eyebrow dark">Preguntas frecuentes</span><h2>Lo que más nos consultan</h2><p class="muted">¿No está tu pregunta? <a target="_blank" rel="noopener" href="${waLink('Hola, tengo una consulta.')}">Escribinos por WhatsApp</a>.</p></div>
+      <div>${faq.map((f) => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
+}
+const CUITS = { '30716554329': ['Laboratorio Biocórdoba SRL', 'Responsable inscripto'], '30999253438': ['Ministerio de Salud de la Provincia de Córdoba', 'Exento'], '27284445551': ['Hospital Regional San Antonio de Padua', 'Exento'] };
+function cuitOk(d) { if (!/^\d{11}$/.test(d)) return false; const m = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]; let s = 0; for (let i = 0; i < 10; i++) s += m[i] * +d[i]; let v = 11 - (s % 11); if (v === 11) v = 0; if (v === 10) v = 9; return v === +d[10]; }
+function cpQuote(cp) {
+  if (!/^\d{4}$/.test(cp)) return null;
+  const kg = cartLines().reduce((a, l) => a + l.qty * (l.name.match(/litro/i) ? 2.8 : 0.6), 0);
+  const zone = cp.startsWith('58') ? 1 : cp.startsWith('5') ? 1.25 : 1.6;
+  const dom = Math.round((9800 + kg * 720) * zone / 10) * 10;
+  return { dom: { cost: dom, eta: zone === 1 ? '1 a 2 días hábiles' : zone < 1.5 ? '2 a 3 días hábiles' : '3 a 5 días hábiles' }, suc: { cost: Math.round(dom * 0.72 / 10) * 10, eta: zone === 1 ? '1 a 2 días hábiles' : '3 a 6 días hábiles' }, flex: { cost: 6500, eta: 'en el día' }, rc: /^58\d\d$/.test(cp) };
+}
+Object.assign(A, {
+  markAdded(pid) { const b = document.querySelector('#card-' + pid + ' .addb'); if (b) { b.textContent = `✓ En tu pedido (${inCart(pid)})`; b.classList.add('inc'); } },
+  addFrom(pid, vid, qty) { const ex = S.cart.find((c) => String(c.pid) === String(pid) && c.vid === vid); if (ex) ex.qty += qty; else S.cart.push({ pid: prod(pid).id, vid, qty }); save(); renderHeader(); renderDrawer(); A.markAdded(pid); toast('Agregado a tu pedido'); },
+  ficha(pid) {
+    const p = prod(pid);
+    openModal('Ficha del producto', `<div class="ficha"><div class="fim"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div><div>
+      <div class="meta" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="mono">${esc(p.sku)}</span>${availPill(p)}${p.controlled ? '<span class="tag ctl">Requiere habilitación SEDRONAR/RENPRE</span>' : ''}</div>
+      <h2 style="margin:8px 0 4px;letter-spacing:-.02em">${esc(p.name)}</h2><div class="small muted">${cap(p.cat)}${p.sub ? ' · ' + esc(p.sub) : ''} · Entrega ${esc(p.lead)} · IVA ${String(p.iva).replace('.', ',')}%</div>
+      <table class="t" style="margin-top:14px"><thead><tr><th>Presentación</th><th>Código</th><th class="right">US$ + IVA</th><th class="right">Por volumen</th><th class="right">Final con IVA</th></tr></thead><tbody>${p.variants.map((v) => `<tr><td>${esc(v.label)}</td><td class="mono">${esc(v.sku || p.sku)}</td><td class="right num"><b>${usd(v.usd)}</b></td><td class="right num" style="color:var(--green)">${usd(volPrice(v.usd))}</td><td class="right num">${usd(r2(v.usd * (1 + p.iva / 100)))}</td></tr>`).join('')}</tbody></table>
+      <div class="small muted" style="margin-top:8px">Referencia en pesos: ≈ ${ars(p.variants[0].usd * S.cfg.rate)} + IVA al dólar BNA del día. Precio por volumen en pedidos desde ${usd(volMin())} + IVA.</div>
+      ${p.stock === 'out' ? `<button class="btn block" style="margin-top:14px" onclick="A.volume('${p.id}')">Consultar reposición</button>` : `<div class="qtyrow" style="margin-top:14px">${p.variants.length > 1 ? `<select id="fv">${p.variants.map((v) => `<option value="${v.id}">${esc(v.label)}</option>`).join('')}</select>` : `<input type="hidden" id="fv" value="${p.variants[0].id}">`}<div class="stepper"><button onclick="A.step('fq',-1)">−</button><input id="fq" type="number" min="1" value="1"><button onclick="A.step('fq',1)">+</button></div><button class="btn green" onclick="A.addFrom('${p.id}',document.getElementById('fv').value,Math.max(1,parseInt(document.getElementById('fq').value,10)||1));document.getElementById('modal').classList.remove('open')">Agregar al pedido</button></div>`}
+      <div style="margin-top:10px;display:flex;gap:14px;flex-wrap:wrap"><button class="linkbtn" onclick="A.volume('${p.id}')">Pedir precio por volumen</button><a class="linkbtn" target="_blank" rel="noopener" href="${waLink('Hola, consulto por ' + p.name + ' (' + p.sku + ').')}">Consultar por WhatsApp</a></div></div></div>`, false);
+  },
+  restart() { S.cart = []; S.draft = null; S.cartToken = uid(); save(); sessionStorage.setItem('recov', '1'); render(); toast('Empezamos de cero'); },
+  setVol() { S.cfg.volMin = parseFloat($('#volMin').value) || 600; S.cfg.volPct = parseFloat($('#volPct').value) || 10; save(); render(); toast('Precio por volumen actualizado'); },
+  ckSearch(q) {
+    const box = $('#ck_res'); if (q.trim().length < 2) { box.innerHTML = ''; return; }
+    const res = CATALOG.map((p) => prod(p.id)).filter((p) => matches(p, q)).slice(0, 5);
+    box.innerHTML = res.length ? res.map((p) => `<button onclick="A.addFrom('${p.id}','${p.variants[0].id}',1);render()"><img src="${esc(p.img)}" alt=""><span><b>${esc(p.name)}</b><br><span class="small muted">${esc(p.variants[0].label)} · ${usd(p.variants[0].usd)} + IVA</span></span><span class="btn sm green">Sumar</span></button>`).join('')
+      : '<div class="small muted" style="padding:8px">No lo encontramos: escribilo abajo en «¿No lo encontrás?» y te lo cotizamos igual.</div>';
+  },
+  cuit(v) {
+    const d = v.replace(/\D/g, ''); const msg = $('#cuitMsg'); if (!msg || $('#noCuit').classList.contains('on')) return;
+    if (d.length < 11) { msg.textContent = 'Para facturarte (A o B, según tu condición frente al IVA).'; msg.style.color = ''; return; }
+    msg.textContent = 'Consultando ARCA…';
+    setTimeout(() => {
+      const k = CUITS[d];
+      if (k) { if (!$('#c_company').value) $('#c_company').value = k[0]; $('#c_ivacond').value = k[1]; msg.innerHTML = `✓ ARCA: <b>${esc(k[0])}</b> · ${k[1]}`; msg.style.color = 'var(--green)'; }
+      else if (cuitOk(d)) { msg.textContent = '✓ CUIT válido e inscripto en ARCA (consulta simulada).'; msg.style.color = 'var(--green)'; }
+      else { msg.textContent = 'Ese CUIT no figura inscripto en ARCA. Revisalo; si es correcto, mandá igual el pedido y lo revisamos.'; msg.style.color = 'var(--amber)'; }
+    }, 500);
+  },
+  ivaCond() {},
+  noCuit() {
+    const b = $('#noCuit'); const on = !b.classList.contains('on'); b.classList.toggle('on', on);
+    $('#noCuitMsg').classList.toggle('hidden', !on); $('#cuitLbl').textContent = on ? 'DNI *' : 'CUIT *'; $('#c_cuit').placeholder = on ? '30123456' : '30-12345678-9';
+    if (on) { $('#c_ivacond').value = 'Consumidor final'; const ty = document.querySelector('#c_inst'); if (ty) ty.value = 'Particular'; $('#cuitMsg').textContent = 'Factura B a consumidor final.'; $('#cuitMsg').style.color = ''; }
+  },
+  cpUpdate() {
+    const cp = $('#c_cp') ? $('#c_cp').value.trim() : ''; const q = cpQuote(cp); const free = totals(cartLines()).net >= freeMin();
+    const fmt = (k) => free ? '<b>Sin cargo</b> · tu pedido supera el mínimo de envío gratis' : `<b>${ars(k.cost)}</b> con IVA · llega en ${k.eta} desde que se confirma`;
+    if ($('#andMsg')) $('#andMsg').innerHTML = q ? fmt(q.dom) : 'Poné tu código postal para ver el costo y el plazo.';
+    if ($('#sucMsg')) $('#sucMsg').innerHTML = q ? fmt(q.suc) + ' · sucursal más cercana a ' + esc(cp) : 'Poné tu código postal para ver el costo.';
+    if ($('#flexOpt')) $('#flexOpt').classList.toggle('hidden', !(q && q.rc));
+    if (q && !free) shipQuote = { ok: true, cost: q.dom.cost, eta: q.dom.eta };
+    if ($('#shipSum')) A.updShipSum();
+  },
+  viewAccept(num) {
+    const o = S.orders.find((x) => x.num === num); const val = new Date(o.date); val.setDate(val.getDate() + 15);
+    openModal('Presupuesto ' + num, docHTML({ type: 'Presupuesto', number: num, date: o.date, validity: val.toISOString(), buyer: o.buyer, lines: o.lines, rate: o.rate, ship: o.ship }) + `<div class="acc no-print"><span>¿Está todo bien? Al aceptarlo te mandamos la factura.</span><button class="btn green" onclick="A.accept('${num}')">Aceptar presupuesto</button></div>`);
+  },
+  accept(num) {
+    const o = S.orders.find((x) => x.num === num); o.accepted = nowIso(); hist(o, 'Cliente', 'Aceptó el presupuesto desde la web.', true);
+    notify(num + ':aceptado', num, 'Correo', 'ventas@distrilab (equipo)', `El cliente aceptó el presupuesto ${num}. Preparar factura.`);
+    save(); $('#modal').classList.remove('open'); render(); toast('¡Listo! Aceptaste el presupuesto.');
+  },
+  distrib() {
+    openModal('Sumate como distribuidor', `<p class="muted" style="margin-top:0">Si revendés insumos de laboratorio, dejanos tus datos y te mandamos condiciones y lista de precios para distribuidores.</p><div class="fg">${field('ds_razon', 'Razón social', '', { req: 1 })}${field('ds_cuit', 'CUIT', '', { req: 1 })}${field('ds_contact', 'Nombre y apellido', '', { req: 1 })}${field('ds_tel', 'Teléfono o WhatsApp', '', { req: 1, type: 'tel' })}${field('ds_mail', 'Email', '', { req: 1, type: 'email' })}${field('ds_zona', 'Provincia y zona donde vendés', '')}<label class="f full">¿Qué tipo de clientes atendés?<textarea id="ds_note" rows="2" placeholder="Laboratorios, hospitales, industria…"></textarea></label></div>
+      <div style="margin-top:12px;display:flex;gap:8px"><button class="btn primary" onclick="A.sendDistrib()">Enviar solicitud</button><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">Cancelar</button></div>`, false);
+  },
+  sendDistrib() {
+    const r = $('#ds_razon').value.trim(); const m = $('#ds_mail').value.trim(); if (!r || !/^\S+@\S+\.\S+$/.test(m)) { toast('Completá razón social y email'); return; }
+    const num = 'CV-' + String(S.seq.quote++).padStart(4, '0');
+    S.quotes.unshift({ num, date: nowIso(), pid: null, vid: null, qty: 0, note: `Alta de distribuidor: ${r} · CUIT ${$('#ds_cuit').value} · ${$('#ds_contact').value} · ${$('#ds_tel').value} · ${$('#ds_zona').value}. ${$('#ds_note').value}`, contact: m, status: 'Pendiente', reply: null });
+    notify(num + ':distrib', num, 'Correo', m, 'Recibimos tu solicitud para ser distribuidor de Distrilab. Te escribimos en 48 h hábiles.');
+    save(); $('#modal').classList.remove('open'); toast('Solicitud enviada. Te escribimos en 48 h hábiles.');
+  },
+  legal(k) {
+    if (k === 'arrep') {
+      openModal('Botón de arrepentimiento', `<p class="muted" style="margin-top:0">Podés revocar la aceptación de una compra dentro de los 10 días corridos desde que la recibiste (Ley 24.240, art. 34 y Res. 424/2020).</p><div class="fg">${field('ar_num', 'Número de pedido', '', { req: 1, ph: 'DL-000000' })}${field('ar_mail', 'Email de la compra', '', { req: 1, type: 'email' })}<label class="f full">Motivo (opcional)<textarea id="ar_note" rows="2"></textarea></label></div><div style="margin-top:12px"><button class="btn primary" onclick="A.sendArrep()">Enviar solicitud</button></div>`, false);
+      return;
+    }
+    if (k === 'cookies') { A.cookies(true); return; }
+    openModal('Términos y condiciones', `<div class="legaltxt"><h3>Precios</h3><p>Los precios están expresados en dólares estadounidenses (USD) sin IVA. El equivalente en pesos es una referencia al dólar Banco Nación vendedor del día; el importe final se fija en la factura.</p><h3>Presupuestos</h3><p>Los presupuestos tienen validez de 15 días corridos y están sujetos a disponibilidad de stock.</p><h3>Productos controlados</h3><p>Los productos alcanzados por SEDRONAR/RENPRE se facturan solo con la inscripción vigente del comprador.</p><h3>Pagos y envíos</h3><p>Se paga por transferencia o Mercado Pago contra factura. El envío es sin cargo desde ${usd(freeMin())} + IVA; por debajo de ese monto se cotiza aparte, en pesos.</p><h3>Datos personales</h3><p>Usamos tus datos solo para gestionar tus pedidos (Ley 25.326).</p></div>`, false);
+  },
+  sendArrep() { const n = $('#ar_num').value.trim(); const m = $('#ar_mail').value.trim(); if (!n || !m) { toast('Completá el pedido y el email'); return; } notify('arrep:' + uid(), n, 'Correo', m, `Recibimos tu solicitud de arrepentimiento por el pedido ${n}. Código de trámite: AR-${Math.floor(Math.random() * 90000 + 10000)}.`); save(); $('#modal').classList.remove('open'); toast('Solicitud recibida. Te mandamos el código de trámite por email.'); },
+  cookies(open) {
+    const el = $('#cookies'); if (!el) return;
+    if (open === 'ok' || open === 'min') { localStorage.setItem('dl-cookies', open); el.classList.remove('show'); toast(open === 'ok' ? 'Preferencias guardadas' : 'Solo cookies necesarias'); return; }
+    el.classList.add('show');
+  },
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'c_cp') A.cpUpdate();
+  if (e.target.id && e.target.id.startsWith('c_') && $('#c_name')) { try { S.draft = readBuyer(); save(); } catch (err) { /* noop */ } }
+});
+document.addEventListener('click', (e) => { if (e.target.closest('.recov .btn')) sessionStorage.setItem('recov', '1'); });
+if (!localStorage.getItem('dl-cookies')) setTimeout(() => A.cookies(), 800);
+
+/* ---------- pedido por WhatsApp ---------- */
+const WA_ICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>';
+const WA_SHIP = ['Envío a domicilio', 'Retiro en Río Cuarto', 'Mi transporte habitual', 'A convenir'];
+const WA_ST = ['Recibido', 'Confirmado', 'Facturado', 'Pagado', 'Despachado', 'Cancelado'];
+function waEnsure() { if (!S.waOrders) { S.waOrders = [];
+  const mk = (num, days, who, items, status) => { const ls = items.map(([t, q]) => seedLine(t, q)); S.waOrders.push({ num, date: daysAgo(days), buyer: who, lines: ls, status, rate: S.cfg.rate }); };
+  mk('P-000412', 0, { name: 'Mariela Sosa', org: 'Hospital Regional San Antonio de Padua', cuit: '30-99925343-8', city: 'Río Cuarto (5800)', ship: 'Envío a domicilio', notes: 'Exp. 0425-118/26' }, [['Tips amarillos sin corona', 20], ['Placas de Petri', 4], ['Ácido Clorhídrico', 2]], 'Recibido');
+  mk('P-000409', 2, { name: 'Diego Paredes', org: 'Laboratorio Biocórdoba SRL', cuit: '30-71655432-9', city: 'Córdoba (5000)', ship: 'Mi transporte habitual', notes: 'Vía Cargo' }, [['Acetonitrilo HPLC', 4], ['Agua HPLC', 6]], 'Facturado');
+  mk('P-000401', 6, { name: 'Lucía Ferrero', org: 'UNRC · Facultad de Agronomía', cuit: '30-58676219-9', city: 'Río Cuarto (5800)', ship: 'Retiro en Río Cuarto', notes: '' }, [['Murashige', 3], ['Agar Bacteriologico', 2]], 'Despachado');
+} }
+function waText(num, ls, b) {
+  const t = totals(ls); const vol = ls.some((l) => l.vol); const free = t.net >= freeMin();
+  const ctl = ls.filter((l) => l.controlled); const com = ls.filter((l) => !l.controlled);
+  const item = (l) => `• ${l.qty} × ${l.name} — ${l.label} (cód. ${l.sku}) · ${usd(l.usd)} + IVA c/u`;
+  const L = [];
+  if (ctl.length) {
+    L.push('Hola Distrilab, quiero hacer este pedido. Incluye productos que requieren habilitación (SEDRONAR/RENPRE).', '');
+    if (com.length) { L.push('Productos comunes:'); com.forEach((l) => L.push(item(l))); L.push(''); }
+    L.push('Productos que requieren habilitación:'); ctl.forEach((l) => L.push(item(l)));
+  } else { L.push('Hola Distrilab, quiero hacer este pedido:', ''); ls.forEach((l) => L.push(item(l))); }
+  L.push('', `Subtotal: ${usd(t.net)} + IVA${vol ? ` (precio por volumen −${volPct()}%)` : ''}`, `Total con IVA: ${usd(t.total)} (≈ ${ars(t.total * S.cfg.rate)} al dólar BNA $ ${nf2.format(S.cfg.rate)})`);
+  L.push(free ? 'Envío: sin cargo (supera el mínimo)' : 'Envío: a cotizar');
+  L.push(`Presupuesto N.º ${num}`);
+  const d = [['Nombre', b.name], ['Institución / razón social', b.org], ['CUIT', b.cuit], ['Localidad y CP', b.city], ['Entrega', b.ship], ['Notas', b.notes], ['Productos que no encontré', b.missing]].filter((x) => x[1]);
+  if (d.length) { L.push(''); d.forEach((x) => L.push(`${x[0]}: ${x[1]}`)); }
+  if (ctl.length) L.push('', `Les mando por este chat la constancia de inscripción vigente (SEDRONAR/RENPRE).${com.length ? ' Mientras tanto, pueden avanzar con los productos comunes.' : ''}`);
+  else L.push('', '¿Me confirman stock, importe final y envío? Gracias.');
+  return L.join('\n');
+}
+function viewWa() {
+  const lines = cartLines();
+  if (!lines.length) return `<div class="panel empty">Tu carrito está vacío. <a href="#/">Volver al catálogo</a></div>`;
+  const b = Object.assign({ name: '', org: '', cuit: '', city: '', ship: WA_SHIP[0], notes: '', missing: '' }, S.waProfile || {});
+  const t = totals(lines); const f = (id, lbl, v, ph = '') => `<label class="f">${lbl}<input type="text" id="${id}" value="${esc(v)}" placeholder="${esc(ph)}" oninput="A.waPrev()"></label>`;
+  return `<div class="sechead"><h2>Enviar pedido por WhatsApp</h2><a href="#/" class="small">← Seguir comprando</a></div>
+  <div class="two"><div>
+    <section class="panel"><h2><span class="n">1</span>Tu pedido</h2>${lines.map((l) => `<div class="wl"><img src="${esc(l.img)}" alt=""><div><b>${esc(l.name)}</b><div class="small muted">${l.qty} × ${esc(l.label)} · <span class="mono">${esc(l.sku)}</span></div></div><span class="num"><b>${usd(l.usd * l.qty)}</b><span class="small muted"> + IVA</span></span></div>`).join('')}
+      <div class="small" style="margin-top:10px"><button class="linkbtn" onclick="A.openCart()">Editar cantidades</button> · <a href="#/" class="small">Sumar más productos</a></div>
+      <div class="search ckq" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ck_q" type="search" placeholder="Buscá y sumá otro producto" oninput="A.ckSearch(this.value)" autocomplete="off"></div><div id="ck_res" class="ckres"></div></section>
+    <section class="panel"><h2><span class="n">2</span>Tus datos <span class="small muted" style="font-weight:500">(opcional, los sumamos al mensaje)</span></h2>
+      <div class="fg">${f('w_name', 'Nombre y apellido', b.name)}${f('w_org', 'Institución o razón social', b.org, 'Ej.: Hospital Regional, Laboratorio X')}${f('w_cuit', 'CUIT', b.cuit, '30-12345678-9')}${f('w_city', 'Localidad y código postal', b.city, 'Ej.: Río Cuarto (5800)')}
+      <label class="f">Entrega<select id="w_ship" onchange="A.waPrev()">${WA_SHIP.map((x) => `<option ${b.ship === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>${f('w_notes', 'Notas (expediente, OC, horario…)', b.notes)}
+      <label class="f full">¿No encontrás algún producto? Escribilo acá<textarea id="w_missing" rows="2" oninput="A.waPrev()" placeholder="Ej.: 500 tubos con EDTA, marca preferida…">${esc(b.missing || '')}</textarea></label></div>
+      <label class="chk small" style="margin-top:12px"><input type="checkbox" id="w_save" checked> Recordar mis datos en este dispositivo para el próximo pedido</label></section>
+  </div>
+  <aside class="sticky"><section class="panel"><h2>Así llega tu mensaje</h2>${lines.some((l) => l.controlled) ? '<div class="warn" style="margin-bottom:10px">Tu pedido tiene productos que requieren habilitación: el mensaje los separa y avisa que vas a mandar la constancia SEDRONAR/RENPRE por el chat.</div>' : ''}<div class="wabub" id="waPrev"></div>
+    ${totRows(t, S.cfg.rate, { ship: `<span>Envío</span><span class="right">${t.net >= freeMin() ? 'Sin cargo' : 'A cotizar'}</span>` })}
+    <button class="btn wa block lg" style="margin-top:14px" onclick="A.waSend()">${WA_ICO} Enviar por WhatsApp</button>
+    <button class="btn block" style="margin-top:8px" onclick="A.budget()">Descargar presupuesto (PDF)</button>
+    <div class="small muted" style="margin-top:10px">Se abre WhatsApp con el mensaje armado: solo tocás enviar. No se cobra nada en la web: te confirmamos stock, factura y pago por WhatsApp.</div></section>
+    <section class="panel"><h2>Qué sigue</h2>${circuit(2)}</section></aside></div>`;
+}
+function waBuyer() { const g = (id) => ($('#' + id) ? $('#' + id).value.trim() : ''); return { name: g('w_name'), org: g('w_org'), cuit: g('w_cuit'), city: g('w_city'), ship: g('w_ship'), notes: g('w_notes'), missing: g('w_missing') }; }
+function viewSent(num) {
+  waEnsure(); const o = S.waOrders.find((x) => x.num === num); if (!o) return '<div class="panel">Pedido no encontrado.</div>';
+  const link = waLink(waText(o.num, o.lines, o.buyer));
+  return `<div style="max-width:720px;margin:10px auto"><section class="panel" style="text-align:center;padding:36px"><div class="okic">${WA_ICO}</div><h2 style="justify-content:center;font-size:1.5rem">Te abrimos WhatsApp con tu pedido ${esc(num)}</h2>
+    <p class="muted">Tocá <b>enviar</b> en WhatsApp para que nos llegue. Te respondemos en el día hábil con stock, importe final y envío.</p>
+    <div class="hbtns" style="justify-content:center;margin-top:16px"><a class="btn wa lg" target="_blank" rel="noopener" href="${link}">${WA_ICO} ¿No se abrió? Abrir WhatsApp</a><button class="btn lg" onclick="A.waDoc('${num}')">Descargar presupuesto</button></div>
+    <div style="text-align:left;margin-top:22px">${circuit(3)}</div><div style="margin-top:18px"><a href="#/">← Volver al catálogo</a></div></section></div>`;
+}
+function adminWa() {
+  waEnsure(); const k = (s) => S.waOrders.filter((o) => o.status === s).length;
+  return `<div class="kpis"><div class="kpi"><b>${k('Recibido')}</b><span>Pedidos nuevos por responder</span></div><div class="kpi"><b>${k('Confirmado') + k('Facturado')}</b><span>Esperando pago</span></div><div class="kpi"><b>${k('Pagado')}</b><span>Para despachar</span></div><div class="kpi"><b>${S.waOrders.length}</b><span>Pedidos registrados</span></div></div>
+  <div class="note" style="margin-bottom:12px">Cada vez que un cliente toca «Enviar por WhatsApp», el pedido queda registrado acá con su presupuesto. La conversación sigue en el WhatsApp de Distrilab.</div>
+  <section class="panel" style="padding:8px 14px"><table class="t"><thead><tr><th>Presupuesto</th><th>Fecha</th><th>Cliente</th><th>Productos</th><th class="right">Total US$</th><th>Estado</th><th></th></tr></thead><tbody>
+  ${S.waOrders.map((o) => { const t = totals(o.lines); return `<tr><td><b>${esc(o.num)}</b>${o.lines.some((l) => l.controlled) ? ' <span class="tag ctl">Habilitación</span>' : ''}</td><td>${fdate(o.date)}</td><td>${esc(o.buyer.org || o.buyer.name || 'Sin datos')}<div class="small muted">${esc(o.buyer.name || '')}${o.buyer.city ? ' · ' + esc(o.buyer.city) : ''}</div></td><td>${o.lines.length}</td><td class="right num">${nf2.format(t.total)}</td>
+    <td><select onchange="A.waSet('${o.num}',this.value)">${WA_ST.map((s) => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td><td style="white-space:nowrap"><button class="btn sm" onclick="A.waMsg('${o.num}')">Mensaje</button> <button class="btn sm wa" onclick="A.waReply('${o.num}')">Responder</button> <button class="btn sm" onclick="A.waDoc('${o.num}')">PDF</button></td></tr>`; }).join('')}</tbody></table></section>`;
+}
+Object.assign(A, {
+  waPrev() { const el = $('#waPrev'); if (el) el.textContent = waText('P-' + String(Math.max(S.seq.budget, 412) + 1).padStart(6, '0'), cartLines(), waBuyer()); },
+  waSend() {
+    waEnsure(); const lines = cartLines(); if (!lines.length) return; const b = waBuyer();
+    if ($('#w_save').checked) S.waProfile = Object.assign({}, b, { missing: '' }); else S.waProfile = null;
+    S.seq.budget = Math.max(S.seq.budget, 412); const num = 'P-' + String(++S.seq.budget).padStart(6, '0');
+    S.waOrders.unshift({ num, date: nowIso(), buyer: b, lines, status: 'Recibido', rate: S.cfg.rate });
+    const link = waLink(waText(num, lines, b));
+    S.cart = []; S.cartNote = ''; S.cartToken = uid(); save();
+    window.open(link, '_blank', 'noopener');
+    location.hash = '#/enviado/' + num;
+  },
+  waDoc(num) { waEnsure(); const o = S.waOrders.find((x) => x.num === num); const val = new Date(o.date); val.setDate(val.getDate() + 15);
+    const b = o.buyer; openModal('Presupuesto ' + num, docHTML({ type: 'Presupuesto', number: num, date: o.date, validity: val.toISOString(), buyer: b.name || b.org ? { name: b.name || '—', email: '', phone: '', type: 'empresa', company: b.org || b.name, cuit: b.cuit || '—', ivaCond: '', billOther: false } : null, lines: o.lines, rate: { value: o.rate, date: o.date, source: 'Banco Nación, billete vendedor' } })); },
+  waMsg(num) { waEnsure(); const o = S.waOrders.find((x) => x.num === num); openModal('Mensaje recibido · ' + num, `<div class="wabub">${esc(waText(o.num, o.lines, o.buyer))}</div>`, false); },
+  waReply(num) {
+    waEnsure(); const o = S.waOrders.find((x) => x.num === num); const t = totals(o.lines); const ctl = o.lines.filter((l) => l.controlled); const n = (o.buyer.name || '').split(' ')[0];
+    const txt = ctl.length ? `Hola${n ? ' ' + n : ''}, recibimos tu pedido ${num}.\n\nIncluye productos que requieren habilitación SEDRONAR/RENPRE:\n${ctl.map((l) => `• ${l.qty} × ${l.name}`).join('\n')}\n\nPara continuar, envianos por este chat la constancia de inscripción vigente. Apenas la validemos, seguimos con la venta.`
+      : `Hola${n ? ' ' + n : ''}, gracias por tu pedido ${num}.\n\nTenemos stock de todos los productos. Total: ${usd(t.net)} + IVA (${usd(t.total)} con IVA).\nTe enviamos la factura y los datos de pago (transferencia o Mercado Pago). Con el pago acreditado despachamos.\n\n¿Confirmamos?`;
+    openModal(ctl.length ? 'Respuesta: solicitar permiso · ' + num : 'Respuesta: proceder con la venta · ' + num, `<div class="${ctl.length ? 'warn' : 'alert ok'}" style="margin-bottom:10px">${ctl.length ? 'El pedido tiene productos con permiso: se solicita la habilitación.' : 'Todos los productos son normales: se procede con la venta.'}</div><div class="wabub" id="replyTxt">${esc(txt)}</div><button class="btn wa" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('replyTxt').textContent);toast('Respuesta copiada: pegala en el chat del cliente')">Copiar respuesta</button>`, false);
+  },
+  waSet(num, s) { waEnsure(); S.waOrders.find((x) => x.num === num).status = s; save(); toast(`${num}: ${s}`); },
+});
+
+window.A = A;
+
+/* ---------- init ---------- */
+load();
+setupSearch();
+$('#openCart').onclick = A.openCart;
+$('#overlay').onclick = A.closeCart;
+$('#mClose').onclick = () => $('#modal').classList.remove('open');
+$('#mPrint').onclick = () => window.print();
+$('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') $('#modal').classList.remove('open'); });
+$('#resetDemo').onclick = () => { localStorage.removeItem(KEY); load(); F = { cat: null, sub: null, special: null, q: '', hl: null }; location.hash = '#/'; render(); toast('Demo reiniciada'); };
+document.addEventListener('input', (e) => { if (e.target.id === 'c_cp' || e.target.id === 'c_transp') { shipQuote = null; if ($('#shipSum')) A.updShipSum(); } });
+window.addEventListener('hashchange', () => { A.closeCart(); if (route()[0]) { F.q = ''; $('#q').value = ''; } render(); window.scrollTo(0, 0); });
+render();
+</script>
+</body>
+</html>
