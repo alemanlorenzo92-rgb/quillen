@@ -13,11 +13,16 @@ window.DL = (() => {
     config: null,
     cart: [], // [{product_id, variant_id, quantity}] — authoritative totals always calculated by backend!
     pricing: null,
+    pricingError: null,
+    pricingSeq: 0,
     filter: { cat: null, sub: null, special: null, q: '', hl: null },
     idempotencyKey: genKey(),
     lastOrder: null,
     submitting: false,
   };
+
+  const r2 = (n) => Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
+  const fmtQtyLabel = (qty, label) => (/^[x×]\s/i.test(String(label || '').trim()) ? `${qty} u. · ${label}` : `${qty} × ${label}`);
 
   function genKey() {
     return 'ord-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
@@ -94,22 +99,40 @@ window.DL = (() => {
     await syncPricing();
   }
 
+  function syncCardButtons() {
+    document.querySelectorAll('article.card').forEach((card) => {
+      const pid = Number((card.id || '').replace('card-', ''));
+      const btn = card.querySelector('.addb');
+      if (!pid || !btn) return;
+      const qtyIn = inCartQty(pid);
+      btn.textContent = qtyIn ? `✓ En pedido (${qtyIn})` : 'Agregar';
+      btn.classList.toggle('inc', qtyIn > 0);
+    });
+  }
+
   async function syncPricing() {
+    const seq = ++state.pricingSeq;
+    syncCardButtons();
     if (!state.cart.length) {
       state.pricing = null;
+      state.pricingError = null;
       renderHeader();
       renderDrawer();
       return null;
     }
     try {
-      state.pricing = await req('/api/pricing/calculate', {
+      const res = await req('/api/pricing/calculate', {
         method: 'POST',
         body: { items: state.cart },
       });
+      if (seq !== state.pricingSeq) return null;
+      state.pricing = res;
+      state.pricingError = null;
     } catch (err) {
-      // Remove stale/out-of-stock item gracefully if catalog changed
-      toast(err.message);
+      if (seq !== state.pricingSeq) return null;
       state.pricing = null;
+      state.pricingError = err.message || 'No se pudo calcular el carrito. Revisá los artículos.';
+      toast(state.pricingError);
     }
     renderHeader();
     renderDrawer();
@@ -149,7 +172,7 @@ window.DL = (() => {
       `<button class="chip ctl ${f.special === 'controlled' ? 'on' : ''}" onclick="DL.filter('controlled')">Controlados</button>`,
     ].concat(
       state.categories.map(
-        (c) => `<button class="chip ${f.cat === c.name ? 'on' : ''}" onclick="DL.filter('cat','${esc(c.name)}')">${esc(cap(c.name))} (${c.product_count})</button>`
+        (c) => `<button class="chip ${f.cat === c.name ? 'on' : ''}" data-cat="${esc(c.name)}" onclick="DL.filter('cat',this.dataset.cat)">${esc(cap(c.name))} (${c.product_count})</button>`
       )
     );
     document.getElementById('cats').innerHTML = chips.join('');
@@ -163,7 +186,7 @@ window.DL = (() => {
     document.getElementById('vsClient').classList.toggle('on', !isAdmin);
     document.getElementById('vsAdmin').classList.toggle('on', isAdmin);
     document.getElementById('cats').classList.toggle('hidden', isAdmin);
-    document.getElementById('waFloat').classList.toggle('hidden', isAdmin);
+    document.getElementById('waFloat').classList.toggle('hidden', isAdmin || r === 'checkout' || r === 'enviado');
     document.getElementById('searchBox').classList.toggle('hidden', isAdmin);
 
     const waPrompt = state.pricing && state.pricing.lines.length
@@ -195,9 +218,9 @@ window.DL = (() => {
   function cardPriceHtml(p, v) {
     const rate = state.config.exchange_rate.rate_ars;
     const volPct = state.config.volume_discount_pct || 0;
-    const volUnit = Math.round(v.price_usd * (1 - volPct / 100) * 100) / 100;
-    const withIva = Math.round(v.price_usd * (1 + p.iva_rate / 100) * 100) / 100;
-    const compare = p.is_offer ? (p.offer_compare_usd || Math.round((v.price_usd / 0.85) * 100) / 100) : null;
+    const volUnit = r2(v.price_usd * (1 - volPct / 100));
+    const withIva = r2(v.price_usd * (1 + p.iva_rate / 100));
+    const compare = p.is_offer ? (p.offer_compare_usd || r2(v.price_usd / 0.85)) : null;
     return `
       ${compare ? `<s class="antes num">${usd(compare)}</s>` : ''}
       <b class="num">${usd(v.price_usd)}</b> <span class="small muted">+ IVA ${String(p.iva_rate).replace('.', ',')}%</span>
@@ -336,7 +359,7 @@ window.DL = (() => {
       </section>
       <section class="cattiles">
         ${state.categories.slice(0, 4).map((c) => `
-          <button class="ctile" onclick="DL.filter('cat','${esc(c.name)}')">
+          <button class="ctile" data-cat="${esc(c.name)}" onclick="DL.filter('cat',this.dataset.cat)">
             <b>${esc(cap(c.name))}</b>
             <span>${c.product_count} productos</span>
             <img src="${imgByExt(catImgMap[c.name] || '2191')}" alt="">
@@ -348,7 +371,7 @@ window.DL = (() => {
         <h2>${title} <span class="muted small">(${list.length})</span></h2>
         ${f.q || f.cat || f.special ? '<button class="btn sm" onclick="DL.filter(null)">Ver todo</button>' : ''}
       </div>
-      ${subs.length ? `<div class="subchips"><button class="chip ${!f.sub ? 'on' : ''}" onclick="DL.setSub(null)">Todas</button>${subs.map((s) => `<button class="chip ${f.sub === s ? 'on' : ''}" onclick="DL.setSub('${esc(s)}')">${esc(s)}</button>`).join('')}</div>` : ''}
+      ${subs.length ? `<div class="subchips"><button class="chip ${!f.sub ? 'on' : ''}" onclick="DL.setSub(null)">Todas</button>${subs.map((s) => `<button class="chip ${f.sub === s ? 'on' : ''}" data-sub="${esc(s)}" onclick="DL.setSub(this.dataset.sub)">${esc(s)}</button>`).join('')}</div>` : ''}
       ${list.length ? `<div class="grid">${list.map(productCard).join('')}</div>` : `
         <div class="empty panel">
           <b style="color:var(--text);font-size:1.05rem">No encontramos ese producto.</b>
@@ -420,54 +443,78 @@ window.DL = (() => {
   function renderDrawer() {
     const p = state.pricing;
     const cfg = state.config;
-    const hasItems = p && p.lines && p.lines.length > 0;
+    const hasPricing = p && p.lines && p.lines.length > 0;
+    const hasRawCart = state.cart.length > 0;
+
+    let bodyHtml = '';
+    if (hasPricing) {
+      bodyHtml = `
+        ${shipProgressHtml(p)}
+        ${volProgressHtml(p)}
+        ${p.lines.map((l, idx) => `
+          <div class="line">
+            <img src="${esc(l.image_url || '/static/logo.png')}" alt="">
+            <div>
+              <div class="nm">${esc(l.product_name)}</div>
+              <div class="small muted">${esc(l.variant_label)} · <span class="mono">${esc(l.sku)}</span></div>
+              <div class="small">
+                ${l.volume_applied ? `<s class="muted">${usd(l.list_unit_usd)}</s> ` : ''}${usd(l.unit_usd)} + IVA ${String(l.iva_rate).replace('.', ',')}%
+                ${l.is_controlled ? '<span class="tag ctl">SEDRONAR/RENPRE</span>' : ''}
+                ${l.stock_status === 'confirm' ? '<span class="avail confirm">A confirmar</span>' : ''}
+              </div>
+              <div class="ctrls">
+                <div class="stepper">
+                  <button onclick="DL.cartStep(${idx},-1)" aria-label="Menos">−</button>
+                  <input type="number" min="1" value="${l.quantity}" onchange="DL.cartSet(${idx},this.value)" aria-label="Cantidad">
+                  <button onclick="DL.cartStep(${idx},1)" aria-label="Más">+</button>
+                </div>
+                <button class="linkbtn" onclick="DL.cartDel(${idx})">Quitar</button>
+              </div>
+            </div>
+            <div class="right num"><b>${usd(l.subtotal_usd)}</b><div class="small muted">+ IVA</div></div>
+          </div>`).join('')}
+        ${p.has_controlled_items ? '<div class="warn" style="margin-top:10px">Incluye productos controlados (SEDRONAR/RENPRE): se separan en el pedido y solicitamos constancia vigente. Los productos comunes pueden avanzar normalmente.</div>' : ''}
+        ${p.lines.some((l) => l.stock_status === 'confirm') ? '<div class="alert" style="margin-top:8px">Hay productos <b>a confirmar</b>: te avisamos el plazo exacto al revisar el pedido.</div>' : ''}
+        ${cfg ? `<div class="note" style="margin-top:8px">${esc(cfg.ars_reference_note)}</div>` : ''}`;
+    } else if (hasRawCart) {
+      bodyHtml = `
+        <div class="alert err" style="margin-bottom:12px"><b>Atención:</b> ${esc(state.pricingError || 'Uno o más artículos ya no están disponibles o superan el stock.')} Quitá el artículo afectado o vaciá el carrito para continuar.</div>
+        ${state.cart.map((c, idx) => {
+          const prod = getProd(c.product_id);
+          return `<div class="line">
+            <img src="${esc((prod && prod.image_url) || '/static/logo.png')}" alt="">
+            <div><div class="nm">${esc((prod && prod.name) || `Producto #${c.product_id} (no disponible)`)}</div><div class="small muted">Cantidad: ${c.quantity}</div>
+            <div class="ctrls"><button class="btn sm danger" onclick="DL.cartDel(${idx})">Quitar</button></div></div>
+            <div></div>
+          </div>`;
+        }).join('')}
+        <button class="btn block danger" style="margin-top:12px" onclick="DL.clearCart()">Vaciar carrito</button>`;
+    } else {
+      bodyHtml = `
+        <div class="empty">
+          Todavía no agregaste productos.<br>Elegí una categoría o buscá por nombre/código y agregá al carrito.<br><br>
+          <button class="btn primary" onclick="DL.closeCart()">Ver catálogo</button>
+        </div>
+        ${cfg ? `<div class="benef">
+          <div><b>Envío sin cargo</b><span>desde ${usd(cfg.free_shipping_min_usd)} + IVA</span></div>
+          <div><b>Precio por volumen</b><span>−${cfg.volume_discount_pct}% desde ${usd(cfg.volume_discount_min_usd)} + IVA</span></div>
+          <div><b>Factura A o B</b><span>empresas y sector público</span></div>
+        </div>` : ''}`;
+    }
 
     document.getElementById('drawer').innerHTML = `
-      <div class="dh"><h2>Tu pedido</h2><button class="btn ghost" onclick="DL.closeCart()" aria-label="Cerrar">✕</button></div>
-      <div class="db">
-        ${hasItems ? `
-          ${shipProgressHtml(p)}
-          ${volProgressHtml(p)}
-          ${p.lines.map((l, idx) => `
-            <div class="line">
-              <img src="${esc(l.image_url || '/static/logo.png')}" alt="">
-              <div>
-                <div class="nm">${esc(l.product_name)}</div>
-                <div class="small muted">${esc(l.variant_label)} · <span class="mono">${esc(l.sku)}</span></div>
-                <div class="small">
-                  ${l.volume_applied ? `<s class="muted">${usd(l.list_unit_usd)}</s> ` : ''}${usd(l.unit_usd)} + IVA ${String(l.iva_rate).replace('.', ',')}%
-                  ${l.is_controlled ? '<span class="tag ctl">SEDRONAR/RENPRE</span>' : ''}
-                  ${l.stock_status === 'confirm' ? '<span class="avail confirm">A confirmar</span>' : ''}
-                </div>
-                <div class="ctrls">
-                  <div class="stepper">
-                    <button onclick="DL.cartStep(${idx},-1)">−</button>
-                    <input type="number" min="1" value="${l.quantity}" onchange="DL.cartSet(${idx},this.value)">
-                    <button onclick="DL.cartStep(${idx},1)">+</button>
-                  </div>
-                  <button class="linkbtn" onclick="DL.cartDel(${idx})">Quitar</button>
-                </div>
-              </div>
-              <div class="right num"><b>${usd(l.subtotal_usd)}</b><div class="small muted">+ IVA</div></div>
-            </div>`).join('')}
-        ` : `
-          <div class="empty">
-            Todavía no agregaste productos.<br>Elegí una categoría o buscá por nombre/código y agregá al carrito.<br><br>
-            <button class="btn primary" onclick="DL.closeCart()">Ver catálogo</button>
-          </div>
-          ${cfg ? `<div class="benef">
-            <div><b>Envío sin cargo</b><span>desde ${usd(cfg.free_shipping_min_usd)} + IVA</span></div>
-            <div><b>Precio por volumen</b><span>−${cfg.volume_discount_pct}% desde ${usd(cfg.volume_discount_min_usd)} + IVA</span></div>
-            <div><b>Factura A o B</b><span>empresas y sector público</span></div>
-          </div>` : ''}`}
+      <div class="dh">
+        <h2>Tu pedido</h2>
+        <div style="display:flex;gap:6px;align-items:center">
+          ${hasRawCart ? '<button class="linkbtn" onclick="DL.clearCart()" style="color:var(--text-muted)">Vaciar</button>' : ''}
+          <button class="btn ghost" onclick="DL.closeCart()" aria-label="Cerrar">✕</button>
+        </div>
       </div>
-      ${hasItems ? `
+      <div class="db">${bodyHtml}</div>
+      ${hasPricing ? `
       <div class="df">
-        ${p.has_controlled_items ? '<div class="warn">Incluye productos controlados (SEDRONAR/RENPRE): se separan en el pedido y solicitamos constancia vigente. Los productos comunes pueden avanzar normalmente.</div>' : ''}
-        ${p.lines.some((l) => l.stock_status === 'confirm') ? '<div class="alert">Hay productos <b>a confirmar</b>: te avisamos el plazo exacto al revisar el pedido.</div>' : ''}
         ${totalsHtml(p)}
-        <div class="note">${esc(cfg.ars_reference_note)}</div>
-        <button class="btn block" onclick="DL.generateBudgetPdf(false)">Descargar presupuesto oficial (PDF)</button>
+        <button class="btn block sm" onclick="DL.generateBudgetPdf(false)">Descargar presupuesto oficial (PDF)</button>
         <button class="btn wa block" onclick="DL.goCheckout()">${WA_ICO} Continuar y enviar por WhatsApp</button>
       </div>` : ''}`;
   }
@@ -494,7 +541,7 @@ window.DL = (() => {
                 <img src="${esc(l.image_url || '/static/logo.png')}" alt="">
                 <div>
                   <b>${esc(l.product_name)}</b> ${l.is_controlled ? '<span class="tag ctl">SEDRONAR/RENPRE</span>' : ''}
-                  <div class="small muted">${l.quantity} × ${esc(l.variant_label)} · <span class="mono">${esc(l.sku)}</span> · IVA ${String(l.iva_rate).replace('.', ',')}%</div>
+                  <div class="small muted">${esc(fmtQtyLabel(l.quantity, l.variant_label))} · <span class="mono">${esc(l.sku)}</span> · IVA ${String(l.iva_rate).replace('.', ',')}%</div>
                 </div>
                 <span class="num"><b>${usd(l.subtotal_usd)}</b><span class="small muted"> + IVA</span></span>
               </div>`).join('')}
@@ -779,6 +826,11 @@ window.DL = (() => {
     if (!state.cart[idx]) return;
     state.cart[idx].quantity = Math.max(1, state.cart[idx].quantity + delta);
     saveCartSession();
+    // Immediate optimistic update of displayed stepper & badge so rapid clicks never feel lost
+    const inputs = document.querySelectorAll('#drawer .stepper input');
+    if (inputs[idx]) inputs[idx].value = state.cart[idx].quantity;
+    document.getElementById('cartCount').textContent = state.cart.reduce((a, c) => a + c.quantity, 0);
+    syncCardButtons();
     await syncPricing();
     if (route()[0] === 'checkout') renderRoute();
   }
@@ -796,6 +848,18 @@ window.DL = (() => {
     saveCartSession();
     await syncPricing();
     if (route()[0] === 'checkout') renderRoute();
+  }
+
+  async function clearCart() {
+    state.cart = [];
+    state.pricing = null;
+    state.pricingError = null;
+    saveCartSession();
+    syncCardButtons();
+    renderHeader();
+    renderDrawer();
+    if (route()[0] === 'checkout') renderRoute();
+    toast('Carrito vaciado');
   }
 
   function openCart() {
@@ -933,13 +997,14 @@ window.DL = (() => {
     if (!p) return;
     const rate = state.config.exchange_rate.rate_ars;
     const volPct = state.config.volume_discount_pct || 0;
+    const v0 = p.variants[0];
     openModal(
       'Ficha del producto',
       `<div class="ficha">
         <div class="fim"><img src="${esc(p.image_url || '/static/logo.png')}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='/static/logo.png'"></div>
         <div>
           <div class="meta" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <span class="mono">${esc(p.sku)}</span>
+            <span class="mono" id="f_sku">${esc(v0.sku || p.sku)}</span>
             ${availPill(p.stock_status)}
             ${p.is_controlled ? '<span class="tag ctl">Requiere habilitación SEDRONAR/RENPRE</span>' : ''}
           </div>
@@ -949,38 +1014,52 @@ window.DL = (() => {
           <div class="table-wrap" style="margin-top:12px">
             <table class="t"><thead><tr><th>Presentación</th><th>Código</th><th class="right">US$ s/IVA</th><th class="right">Volumen</th><th class="right">Con IVA</th></tr></thead><tbody>
               ${p.variants.map((v) => {
-                const volU = Math.round(v.price_usd * (1 - volPct / 100) * 100) / 100;
-                const fin = Math.round(v.price_usd * (1 + p.iva_rate / 100) * 100) / 100;
+                const volU = r2(v.price_usd * (1 - volPct / 100));
+                const fin = r2(v.price_usd * (1 + p.iva_rate / 100));
                 return `<tr><td>${esc(v.label)}</td><td class="mono">${esc(v.sku)}</td><td class="right num"><b>${usd(v.price_usd)}</b></td><td class="right num" style="color:var(--green)">${usd(volU)}</td><td class="right num">${usd(fin)}</td></tr>`;
               }).join('')}
             </tbody></table>
           </div>
-          <div class="small muted" style="margin-top:8px">Referencia en pesos: ≈ ${ars(p.variants[0].price_usd * rate)} + IVA al dólar BNA del día ($ ${num2(rate)}). Descuento por volumen desde ${usd(state.config.volume_discount_min_usd)} + IVA.</div>
+          <div class="small muted" id="f_ars" style="margin-top:8px">Referencia en pesos (${esc(v0.label)}): ≈ ${ars(v0.price_usd * (1 + p.iva_rate / 100) * rate)} con IVA al dólar BNA ($ ${num2(rate)}). Descuento por volumen desde ${usd(state.config.volume_discount_min_usd)} + IVA.</div>
           ${p.is_controlled ? `<div class="warn" style="margin-top:10px">${esc(state.config.controlled_policy_text)}</div>` : ''}
           ${p.stock_status === 'out'
             ? `<button class="btn block" style="margin-top:14px" onclick="DL.openVolumeModal(${p.id})">Consultar reposición</button>`
             : `<div class="qtyrow" style="margin-top:14px">
-                ${p.variants.length > 1 ? `<select id="fv">${p.variants.map((v) => `<option value="${v.id}">${esc(v.label)}</option>`).join('')}</select>` : `<input type="hidden" id="fv" value="${p.variants[0].id}">`}
-                <div class="stepper"><button onclick="DL.step('fq',-1)">−</button><input id="fq" type="number" min="1" value="1"><button onclick="DL.step('fq',1)">+</button></div>
+                ${p.variants.length > 1 ? `<select id="fv" onchange="DL.onFichaVariantChange(${p.id})">${p.variants.map((v) => `<option value="${v.id}">${esc(v.label)}</option>`).join('')}</select>` : `<input type="hidden" id="fv" value="${v0.id}">`}
+                <div class="stepper"><button onclick="DL.step('fq',-1)" aria-label="Menos">−</button><input id="fq" type="number" min="1" value="1" aria-label="Cantidad"><button onclick="DL.step('fq',1)" aria-label="Más">+</button></div>
                 <button class="btn green" onclick="DL.addToCart(${p.id},document.getElementById('fv').value,document.getElementById('fq').value);API.closeModal()">Agregar al pedido</button>
               </div>`}
           <div style="margin-top:10px;display:flex;gap:14px;flex-wrap:wrap">
-            <button class="linkbtn" onclick="DL.openVolumeModal(${p.id})">Pedir precio por volumen</button>
-            <a class="linkbtn" target="_blank" rel="noopener" href="${waLink(`Hola Distrilab, consulto por ${p.name} (cód. ${p.sku}).`)}">Consultar por WhatsApp</a>
+            <button class="linkbtn" onclick="DL.openVolumeModal(${p.id},document.getElementById('fv')?document.getElementById('fv').value:null)">Pedir precio por volumen</button>
+            <a class="linkbtn" id="f_wa" target="_blank" rel="noopener" href="${waLink(`Hola Distrilab, consulto por ${p.name} — ${v0.label} (cód. ${v0.sku || p.sku}).`)}">Consultar por WhatsApp</a>
           </div>
         </div>
       </div>`
     );
   }
 
-  function openVolumeModal(pid) {
+  function onFichaVariantChange(pid) {
+    const p = getProd(pid);
+    const fv = document.getElementById('fv');
+    if (!p || !fv) return;
+    const v = p.variants.find((x) => String(x.id) === String(fv.value)) || p.variants[0];
+    const rate = state.config.exchange_rate.rate_ars;
+    const skuEl = document.getElementById('f_sku');
+    if (skuEl) skuEl.textContent = v.sku || p.sku;
+    const arsEl = document.getElementById('f_ars');
+    if (arsEl) arsEl.textContent = `Referencia en pesos (${v.label}): ≈ ${ars(v.price_usd * (1 + p.iva_rate / 100) * rate)} con IVA al dólar BNA ($ ${num2(rate)}). Descuento por volumen desde ${usd(state.config.volume_discount_min_usd)} + IVA.`;
+    const waEl = document.getElementById('f_wa');
+    if (waEl) waEl.href = waLink(`Hola Distrilab, consulto por ${p.name} — ${v.label} (cód. ${v.sku || p.sku}).`);
+  }
+
+  function openVolumeModal(pid, selectedVid = null) {
     const p = pid ? getProd(pid) : null;
     openModal(
       p ? 'Cotización por volumen / reposición' : 'Consulta o cotización por volumen / licitación',
       `<form onsubmit="DL.submitQuote(event,${p ? p.id : 'null'},'volumen')">
         <div class="fg">
           ${p ? `<div class="full"><b>${esc(p.name)}</b> <span class="mono">${esc(p.sku)}</span></div>
-                 <label class="f">Presentación<select id="vq_vid">${p.variants.map((v) => `<option value="${v.id}">${esc(v.label)} · lista ${usd(v.price_usd)}</option>`).join('')}</select></label>`
+                 <label class="f">Presentación<select id="vq_vid">${p.variants.map((v) => `<option value="${v.id}" ${selectedVid && String(v.id) === String(selectedVid) ? 'selected' : ''}>${esc(v.label)} · lista ${usd(v.price_usd)}</option>`).join('')}</select></label>`
               : `<label class="f full">Producto o insumo que buscás *<input type="text" id="vq_prod" required placeholder="Nombre, presentación o especificación"></label>`}
           <label class="f">Cantidad estimada *<input type="number" id="vq_qty" min="1" required value="10"></label>
           <label class="f">Nombre y apellido<input type="text" id="vq_name"></label>
@@ -1185,6 +1264,7 @@ window.DL = (() => {
     cartStep,
     cartSet,
     cartDel,
+    clearCart,
     openCart,
     closeCart,
     goCheckout,
@@ -1194,6 +1274,7 @@ window.DL = (() => {
     ckSearch,
     updateWaPreview,
     openFicha,
+    onFichaVariantChange,
     openVolumeModal,
     openDistribModal,
     submitQuote,

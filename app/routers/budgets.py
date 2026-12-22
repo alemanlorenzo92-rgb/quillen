@@ -18,13 +18,23 @@ from app.services.sequences import next_document_number
 router = APIRouter(prefix="/api/budgets", tags=["budgets"])
 
 
-def serialize_budget(b: Budget) -> dict:
+def _mask_budget_pii(snapshot: dict | None) -> dict:
+    if not snapshot:
+        return {}
+    safe = dict(snapshot)
+    for sensitive in ("email", "phone", "cuit_dni", "fiscal_address", "delivery_address", "bill_entity_cuit"):
+        if safe.get(sensitive):
+            safe[sensitive] = "[protegido]"
+    return safe
+
+
+def serialize_budget(b: Budget, *, mask_pii: bool = False) -> dict:
     return {
         "id": b.id,
         "number": b.number,
         "issued_at": b.issued_at.isoformat(),
         "valid_until": b.valid_until.isoformat(),
-        "customer_snapshot": b.customer_snapshot,
+        "customer_snapshot": _mask_budget_pii(b.customer_snapshot) if mask_pii else b.customer_snapshot,
         "exchange_rate_ars": float(b.exchange_rate_ars),
         "exchange_rate_date": b.exchange_rate_date.isoformat(),
         "exchange_rate_source": b.exchange_rate_source,
@@ -184,7 +194,7 @@ def get_budget(number: str, db: Session = Depends(get_db)):
     )
     if not b:
         raise HTTPException(status_code=404, detail="Presupuesto no encontrado.")
-    return serialize_budget(b)
+    return serialize_budget(b, mask_pii=True)
 
 
 @router.get("/{number}/pdf")

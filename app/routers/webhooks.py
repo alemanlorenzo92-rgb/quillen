@@ -36,6 +36,13 @@ def verify_whatsapp_webhook(
 
 @router.post("/whatsapp")
 async def receive_whatsapp_webhook(request: Request, db: Session = Depends(get_db)):
+    settings = get_settings()
+    if settings.app_env == "production" and not settings.whatsapp_app_secret:
+        raise HTTPException(
+            status_code=503,
+            detail="Webhook de WhatsApp Business API deshabilitado hasta configurar WHATSAPP_APP_SECRET.",
+        )
+
     raw_body = await request.body()
     sig = request.headers.get("X-Hub-Signature-256")
     if not verify_meta_signature(raw_body, sig):

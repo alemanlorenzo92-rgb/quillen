@@ -8,7 +8,7 @@ from sqlalchemy import func, or_
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
-from app.models import Category, CommercialConfig, ExchangeRate, Product
+from app.models import Category, CommercialConfig, ExchangeRate, Product, ProductVariant
 from app.schemas import PricingRequest
 from app.services.pricing import (
     calculate_cart_pricing,
@@ -166,6 +166,12 @@ def list_public_catalog(
                     Product.sku.ilike(like),
                     Product.subcategory.ilike(like),
                     Product.description.ilike(like),
+                    Product.variants.any(
+                        or_(
+                            ProductVariant.sku.ilike(like),
+                            ProductVariant.label.ilike(like),
+                        )
+                    ),
                 )
             )
 

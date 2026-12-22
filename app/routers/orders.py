@@ -33,7 +33,17 @@ from app.services.whatsapp import (
 router = APIRouter(prefix="/api", tags=["orders"])
 
 
-def serialize_order(o: Order, *, include_internal: bool = False) -> dict:
+def _mask_customer_pii(snapshot: dict | None) -> dict:
+    if not snapshot:
+        return {}
+    safe = dict(snapshot)
+    for sensitive in ("email", "phone", "cuit_dni", "fiscal_address", "delivery_address", "bill_entity_cuit"):
+        if safe.get(sensitive):
+            safe[sensitive] = "[protegido]"
+    return safe
+
+
+def serialize_order(o: Order, *, include_internal: bool = False, mask_pii: bool = False) -> dict:
     reply_type, reply_preview = build_auto_reply_text(o)
     data = {
         "id": o.id,
@@ -43,7 +53,7 @@ def serialize_order(o: Order, *, include_internal: bool = False) -> dict:
         "pdf_url": f"/api/budgets/{o.budget_number}/pdf",
         "status": o.status,
         "controlled_status": o.controlled_status,
-        "customer_snapshot": o.customer_snapshot,
+        "customer_snapshot": _mask_customer_pii(o.customer_snapshot) if mask_pii else o.customer_snapshot,
         "delivery_mode": o.delivery_mode,
         "delivery_address": o.delivery_address,
         "delivery_city": o.delivery_city,
@@ -312,7 +322,7 @@ def get_order_public(number: str, db: Session = Depends(get_db)):
     )
     if not o:
         raise HTTPException(status_code=404, detail="Pedido no encontrado.")
-    return serialize_order(o, include_internal=False)
+    return serialize_order(o, include_internal=False, mask_pii=True)
 
 
 @router.post("/orders/{number}/documents", status_code=201)
@@ -330,7 +340,7 @@ async def upload_controlled_document(
         raise HTTPException(status_code=404, detail="Pedido no encontrado.")
 
     content = await file.read()
-    ext = validate_upload(file.filename or "documento.pdf", file.content_type or "", len(content))
+    ext = validate_upload(file.filename or "documento.pdf", file.content_type or "", content)
 
     settings = get_settings()
     docs_dir = settings.upload_path / "controlled_docs"

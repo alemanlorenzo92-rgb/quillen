@@ -133,9 +133,22 @@ def log_audit(
     return entry
 
 
-def validate_upload(filename: str, content_type: str, size_bytes: int) -> str:
+MAGIC_SIGNATURES: dict[str, tuple[bytes, ...]] = {
+    ".pdf": (b"%PDF-",),
+    ".png": (b"\x89PNG\r\n\x1a\n",),
+    ".jpg": (b"\xff\xd8\xff",),
+    ".jpeg": (b"\xff\xd8\xff",),
+    ".webp": (b"RIFF",),
+}
+
+
+def validate_upload(filename: str, content_type: str, content: bytes | int) -> str:
+    """Validate upload size, sanitized extension, MIME type, and actual magic bytes."""
     settings = get_settings()
     max_bytes = settings.max_upload_size_mb * 1024 * 1024
+    raw_bytes = content if isinstance(content, (bytes, bytearray)) else None
+    size_bytes = len(raw_bytes) if raw_bytes is not None else int(content)
+
     if size_bytes <= 0:
         raise HTTPException(status_code=400, detail="El archivo está vacío.")
     if size_bytes > max_bytes:
@@ -143,7 +156,8 @@ def validate_upload(filename: str, content_type: str, size_bytes: int) -> str:
             status_code=413,
             detail=f"El archivo supera el máximo permitido ({settings.max_upload_size_mb} MB).",
         )
-    ext = Path(filename or "").suffix.lower()
+    safe_name = Path(filename or "").name
+    ext = Path(safe_name).suffix.lower()
     if ext not in ALLOWED_UPLOAD_EXTENSIONS:
         raise HTTPException(
             status_code=400,
@@ -151,6 +165,16 @@ def validate_upload(filename: str, content_type: str, size_bytes: int) -> str:
         )
     if content_type and content_type.lower() not in ALLOWED_UPLOAD_MIMES:
         raise HTTPException(status_code=400, detail=f"Tipo de archivo no permitido ({content_type}).")
+
+    if raw_bytes is not None:
+        sigs = MAGIC_SIGNATURES.get(ext, ())
+        if sigs and not any(raw_bytes.startswith(sig) for sig in sigs):
+            raise HTTPException(
+                status_code=400,
+                detail="El contenido real del archivo no coincide con el formato declarado.",
+            )
+        if ext == ".webp" and raw_bytes[8:12] != b"WEBP":
+            raise HTTPException(status_code=400, detail="Archivo WEBP inválido.")
     return ext
 
 

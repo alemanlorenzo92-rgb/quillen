@@ -8,7 +8,7 @@ from decimal import Decimal
 from typing import Optional
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
-from sqlalchemy import func, or_
+from sqlalchemy import String, cast, func, or_
 from sqlalchemy.orm import Session, joinedload
 
 from app.config import get_settings
@@ -436,7 +436,7 @@ async def admin_upload_product_image(
     if not p:
         raise HTTPException(status_code=404, detail="Producto no encontrado.")
     content = await file.read()
-    ext = validate_upload(file.filename or "imagen.png", file.content_type or "", len(content))
+    ext = validate_upload(file.filename or "imagen.png", file.content_type or "", content)
     if ext == ".pdf":
         raise HTTPException(status_code=400, detail="Las imágenes de producto deben ser PNG, JPG o WEBP.")
     settings = get_settings()
@@ -593,6 +593,7 @@ def admin_list_orders(
                 Order.budget_number.ilike(like),
                 Order.delivery_city.ilike(like),
                 Order.customer_notes.ilike(like),
+                cast(Order.customer_snapshot, String).ilike(like),
             )
         )
     orders = query.order_by(Order.created_at.desc()).limit(limit).all()

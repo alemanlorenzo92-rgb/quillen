@@ -174,6 +174,13 @@ def calculate_cart_pricing(
                 detail=f"El producto '{product.name}' ({variant.label}) figura sin stock. Podés consultar reposición.",
             )
 
+        eff_qty = variant.stock_qty if variant.stock_qty is not None else product.stock_qty
+        if eff_qty is not None and not allow_out_of_stock and qty > eff_qty:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Stock insuficiente para '{product.name}' ({variant.label}): disponible {eff_qty}, solicitado {qty}.",
+            )
+
         list_unit = r2(variant.price_usd)
         subtotal_list_usd = r2(subtotal_list_usd + r2(list_unit * qty))
         resolved.append((product, variant, qty))

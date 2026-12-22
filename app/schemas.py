@@ -59,7 +59,7 @@ class VariantInput(BaseModel):
     id: Optional[int] = None
     label: str = Field(min_length=1, max_length=160)
     sku: str = Field(default="", max_length=80)
-    price_usd: Decimal = Field(ge=0)
+    price_usd: Decimal = Field(gt=0)
     stock_status: Optional[Literal["ok", "confirm", "out"]] = None
     stock_qty: Optional[int] = Field(default=None, ge=0)
     sort_order: int = 0
@@ -152,6 +152,16 @@ class CustomerDataInput(BaseModel):
     postal_code: str = Field(default="", max_length=20)
     delivery_address: str = Field(default="", max_length=255)
     expediente_oc: str = Field(default="", max_length=140)
+
+    @field_validator("email")
+    @classmethod
+    def check_optional_email(cls, v: str) -> str:
+        val = (v or "").strip()
+        if not val:
+            return ""
+        if "@" not in val or "." not in val.split("@")[-1] or " " in val:
+            raise ValueError("Formato de correo electrónico inválido.")
+        return val.lower()
 
 
 class BudgetCreateRequest(BaseModel):

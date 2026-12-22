@@ -92,6 +92,7 @@ window.ADMIN = (() => {
 
   async function render(tab = 'dashboard', arg = null) {
     const view = document.getElementById('view');
+    view.innerHTML = '<div class="panel empty">Verificando sesión del panel…</div>';
     const user = await ensureAuth();
     if (!user) {
       view.innerHTML = renderLogin();
