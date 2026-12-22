@@ -332,7 +332,7 @@ def build_comprehensive_pdf(output_path: Path, m: dict) -> None:
 
 
 if __name__ == "__main__":
-    cfg = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")) if len(sys.argv) > 1 else {}
+    cfg = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8-sig")) if len(sys.argv) > 1 else {}
     out = Path("docs/DISTRILAB_AUDITORIA_INTEGRAL_FINAL.pdf")
     build_comprehensive_pdf(out, cfg)
     print(f"AUDIT_PDF_OK={out.resolve()} ({out.stat().st_size} bytes)")
