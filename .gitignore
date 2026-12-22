@@ -1,2 +1,10 @@
-src/dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+uploads/*
+!uploads/.gitkeep
+dist/
+*.log
 .DS_Store
