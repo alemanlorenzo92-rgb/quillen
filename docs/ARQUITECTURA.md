@@ -47,14 +47,21 @@ PostgreSQL Gestionado en Railway (`Postgres`)
 | `WHATSAPP_TEAM_NOTIFY_PHONE` | Meta | Teléfono interno del equipo para alertas de nuevos pedidos. |
 | `WHATSAPP_PUBLIC_NUMBER` | Sí | Número de WhatsApp comercial para enlaces `wa.me` (`5493584867666`). |
 
-## 4. Despliegue en Railway
+## 4. Despliegue Automático en Railway (GitHub CI/CD)
 
-1. El proyecto `quillen` ejecuta en el mismo entorno `production`:
-   - Servicio web **`quillen`** (builder `RAILPACK`, Python 3.12).
-   - Servicio de base de datos **`Postgres`** (red privada sin exposición TCP pública innecesaria).
-2. Comando de arranque configurado en `railway.toml` y `Procfile`:
+1. El proyecto `quillen` (`838dc9ce-a95c-4ef9-ae24-73d1402cd7e9`), entorno `production` (`c3f811c2-1c0b-4113-a176-8a5ff873a9f8`), ejecuta dos servicios:
+   - Servicio web **`quillen`** (`2523f0df-8abc-4971-a652-d6842c55f713`) — builder `RAILPACK` (Python 3.12), dominio público `https://quillen-production.up.railway.app`, región `us-west2` (1 réplica).
+   - Base de datos **`Postgres`** (`393ce1fc-045d-48e0-9780-08e3670adb7e`) — imagen `ghcr.io/railwayapp-templates/postgres-ssl:18`, volumen persistente `postgres-volume` (`14dced11-3415-48f5-8e51-3d36c3ed6cf3`, 5 GB con `allowOnlineResize: true`) montado en `/var/lib/postgresql/data`, conectada exclusivamente por red privada (`${{Postgres.DATABASE_URL}}`).
+2. **Trigger automático de GitHub (`69042960-466f-46b6-9c84-c1a4ee3266db`):**
+   - Repositorio: `alemanlorenzo92-rgb/quillen`
+   - Rama de producción: `main`
+   - Cada `git push` a `main` dispara automáticamente build, migración y deploy sin intervención manual.
+3. Comando de arranque configurado en `railway.toml` y `Procfile`:
    ```bash
    alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}
    ```
-3. Al iniciar, `lifespan` ejecuta el seed idempotente (`app/services/seed.py`) que crea roles, administrador inicial (si no hay usuarios), configuración comercial, secuencias y los 46 productos / 58 variantes sin sobrescribir datos existentes.
-4. Railway valida `/health` (conectividad real con PostgreSQL) antes de completar el cambio de tráfico (zero-downtime deploy).
+4. Al iniciar, `lifespan` ejecuta el seed idempotente (`app/services/seed.py`) que crea roles, administrador inicial (si no hay usuarios), configuración comercial, secuencias y los 46 productos / 58 variantes sin sobrescribir ni perder datos existentes en PostgreSQL.
+5. Railway valida `/health` (conectividad real con PostgreSQL) antes de conmutar tráfico, manteniendo la versión anterior activa hasta que el nuevo despliegue está listo (zero-downtime deploy).
+6. **Backups y almacenamiento de archivos:**
+   - Los snapshots automáticos nativos de volúmenes en Railway requieren plan **Railway Pro**; en plan Hobby/Personal se dispone del script portable `scripts/backup_db.py` (ejecutable por cron/CI) hasta activar Railway Pro.
+   - Las imágenes del catálogo inicial provienen de URLs externas y las subidas locales/constancias se guardan en `UPLOAD_DIR` (`uploads/`). Para persistencia entre redeploys de archivos subidos desde el panel, adjuntar un Railway Volume en `/app/uploads` o un Railway Bucket S3.
